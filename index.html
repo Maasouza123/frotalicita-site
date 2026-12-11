@@ -5,13 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FrotaLicita: licitações de peças, pneus e manutenção de frota no seu e-mail</title>
 <meta name="description" content="Todo dia útil, as licitações públicas de autopeças, pneus, lubrificantes, baterias e manutenção de veículos do seu estado, com o edital resumido. 14 dias grátis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 
 <header class="topo">
   <div class="faixa">
-    <a class="marca" href="./">Frota<span>Licita</span></a>
+    <a class="marca" href="./">frotalicita<span class="ponto">.</span></a>
+    <nav class="menu">
+      <a href="#como">Como funciona</a>
+      <a href="#exemplo">Exemplo</a>
+      <a href="#precos">Preços</a>
+      <a href="#perguntas">Dúvidas</a>
+    </nav>
     <a class="botao pequeno" href="#teste">Testar grátis</a>
   </div>
 </header>
@@ -19,50 +28,104 @@
 <main>
 <section class="hero">
   <div class="faixa">
-    <p class="sobre">Para autopeças, revendas de pneus, distribuidores de lubrificantes e oficinas</p>
-    <h1>As prefeituras do seu estado estão comprando peças e pneus. Você fica sabendo a tempo?</h1>
-    <p class="lead">Todo dia útil, antes das 7h, você recebe por e-mail as licitações de frota abertas no seu estado, cada uma com o edital já resumido: valor, prazo, quem pode participar, documentos exigidos e os pontos de atenção.</p>
-    <a class="botao" href="#teste">Quero testar 14 dias grátis</a>
-    <p class="nota">Sem cartão. Sem compromisso. Cancela com um clique.</p>
-  </div>
-</section>
+    <h1>Licitações de frota<br><span class="etiqueta">todo dia útil</span> no seu <span style="white-space:nowrap">e-mail</span></h1>
 
-<section class="numeros">
-  <div class="faixa grade3">
-    <div><p class="grande">~44</p><p>licitações de frota publicadas por dia no Brasil</p></div>
-    <div><p class="grande">50 a 300</p><p>páginas em cada edital, que você não precisa mais ler inteiro</p></div>
-    <div><p class="grande">1 e-mail</p><p>por dia, só com o que interessa ao seu ramo e ao seu estado</p></div>
-  </div>
-  <p class="faixa fonte">Média da nossa coleta no Portal Nacional de Contratações Públicas (PNCP), dezembro de 2026.</p>
-</section>
+    <div class="bento">
+      <div class="bloco">
+        <div class="icones"><span></span><span></span><span></span></div>
+        <p class="titulo">Para autopeças, pneus, lubrificantes e oficinas</p>
+        <p class="suave">As prefeituras do seu estado compram peças e pneus toda semana. Você recebe cada oportunidade com o edital já lido e resumido.</p>
+      </div>
 
-<section>
-  <div class="faixa">
-    <h2>Como é o boletim</h2>
-    <p>Um exemplo real, de um edital aberto no Paraná:</p>
-    <div class="exemplo">
-      <p class="cab">Pneus · Prefeitura de Atalaia/PR</p>
-      <ul>
-        <li><b>Valor estimado:</b> R$ 1.325.080,00</li>
-        <li><b>Propostas até:</b> 17/12, às 9h, na plataforma BNC</li>
-        <li><b>Quem pode participar:</b> qualquer empresa do ramo; exige atestado de capacidade, balanço de 2 anos, certificação INMETRO e registro no IBAMA</li>
-        <li><b>Atenção:</b> o edital fala em disputa por item e em outro trecho por lote. Vale pedir esclarecimento até 14/12.</li>
-      </ul>
-      <p class="ia">Resumo gerado por inteligência artificial. Confira sempre o edital original antes de participar; o link vem junto.</p>
+      <div class="bloco vitrine">
+        <div class="mini" aria-label="Exemplo de boletim">
+          <p class="de">Boletim FrotaLicita · Paraná · 6h02</p>
+          <div class="item"><b>Pneus · Atalaia/PR</b><p>R$ 1,3 milhão · propostas até 17/12, 9h</p><p>Atenção: o edital se contradiz (item ou lote).</p></div>
+          <div class="item"><b>Peças · Ampére/PR</b><p>R$ 1,6 milhão · maior desconto sobre a tabela</p></div>
+          <div class="item"><b>Lubrificantes · Mamborê/PR</b><p>Só ME, EPP e MEI da região · exige amostra</p></div>
+        </div>
+        <a class="selo" href="#teste" aria-label="Começar o teste grátis de 14 dias">
+          <svg class="giro" viewBox="0 0 128 128" aria-hidden="true">
+            <defs><path id="circ" d="M64,64 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs>
+            <text font-size="12.5" font-weight="700" fill="#0E0F11" letter-spacing="2.2"><textPath href="#circ">14 DIAS GRÁTIS • SEM CARTÃO • </textPath></text>
+          </svg>
+          <span class="centro" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <div class="bloco">
+        <dl class="info">
+          <dt>Chega</dt><dd>Antes das 7h, de segunda a sexta</dd>
+          <dt>Cobertura</dt><dd>Os 27 estados, você escolhe os seus</dd>
+          <dt>Fonte</dt><dd>Portal Nacional de Contratações Públicas (PNCP)</dd>
+          <dt>Teste</dt><dd>14 dias grátis, sem cartão</dd>
+        </dl>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="claro">
+<section class="intro" id="como">
   <div class="faixa">
-    <h2>O que entra no boletim</h2>
-    <div class="grade3 cartoes">
-      <div><h3>Peças e acessórios</h3><p>Autopeças para carros, caminhões, ônibus, máquinas pesadas e motos.</p></div>
-      <div><h3>Pneus e baterias</h3><p>Pneus, câmaras de ar, recapagem e baterias automotivas.</p></div>
-      <div><h3>Lubrificantes e filtros</h3><p>Óleos, graxas, filtros e aditivos.</p></div>
-      <div><h3>Manutenção</h3><p>Serviços mecânicos, elétricos, funilaria, alinhamento e retífica.</p></div>
-      <div><h3>Todas as modalidades</h3><p>Pregão eletrônico, dispensa e concorrência, de prefeituras, estados e órgãos federais.</p></div>
-      <div><h3>Só o que está aberto</h3><p>Nada de edital vencido: só licitações ainda recebendo propostas.</p></div>
+    <p class="grande">Todo dia, um robô lê as compras públicas do país, separa as de frota e uma inteligência artificial resume cada edital: <span class="ponto">valor, prazo, quem pode participar, documentos e armadilhas.</span> Você só decide se vai participar.</p>
+
+    <div class="circulos">
+      <div class="circulo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+        <h3>Peças</h3><p>Carros, caminhões, ônibus, máquinas e motos</p>
+      </div>
+      <div class="circulo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+        <h3>Pneus e baterias</h3><p>Pneus, câmaras, recapagem e baterias</p>
+      </div>
+      <div class="circulo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>
+        <h3>Lubrificantes</h3><p>Óleos, graxas, filtros e aditivos</p>
+      </div>
+      <div class="circulo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+        <h3>Manutenção</h3><p>Mecânica, elétrica, funilaria e alinhamento</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="fita" aria-hidden="true">
+  <div class="rolo b"><div class="trilho"><span>Pregão eletrônico</span>•<span>Dispensa</span>•<span>Concorrência</span>•<span>Registro de preços</span>•<span>Pregão eletrônico</span>•<span>Dispensa</span>•<span>Concorrência</span>•<span>Registro de preços</span>•<span>Pregão eletrônico</span>•<span>Dispensa</span>•<span>Concorrência</span>•<span>Registro de preços</span>•</div></div>
+  <div class="rolo a"><div class="trilho"><span>Teste grátis</span>●<span>Edital resumido</span>●<span>Antes das 7h</span>●<span>Seu estado</span>●<span>Teste grátis</span>●<span>Edital resumido</span>●<span>Antes das 7h</span>●<span>Seu estado</span>●<span>Teste grátis</span>●<span>Edital resumido</span>●<span>Antes das 7h</span>●<span>Seu estado</span>●</div></div>
+</div>
+
+<section>
+  <div class="faixa">
+    <div class="numeros">
+      <div class="bloco"><p class="n">~44</p><p class="suave">licitações de frota publicadas por dia no Brasil</p></div>
+      <div class="bloco"><p class="n">50–300</p><p class="suave">páginas em cada edital, que você não precisa mais ler inteiro</p></div>
+      <div class="bloco"><p class="n">1</p><p class="suave">e-mail por dia, só com o que é do seu ramo e do seu estado</p></div>
+    </div>
+    <p class="fonte">Média da nossa coleta no PNCP em dezembro de 2026.</p>
+  </div>
+</section>
+
+<section id="exemplo">
+  <div class="faixa">
+    <h2>Como é <span class="etiqueta">exemplo real</span></h2>
+    <div class="duas">
+      <div class="exemplo">
+        <p class="cab">Pneus · Prefeitura de Atalaia/PR</p>
+        <ul>
+          <li><b>Valor estimado:</b> R$ 1.325.080,00</li>
+          <li><b>Propostas até:</b> 17/12, às 9h, na plataforma BNC</li>
+          <li><b>Quem pode participar:</b> empresas do ramo com atestado de capacidade, balanço de 2 anos, certificação INMETRO e registro no IBAMA</li>
+          <li><b>Atenção:</b> o edital fala em disputa por item e, em outro trecho, por lote. Vale pedir esclarecimento até 14/12.</li>
+        </ul>
+        <p class="ia">Resumo gerado por inteligência artificial. Confira sempre o edital original antes de participar; o link vem junto.</p>
+      </div>
+      <div class="passos">
+        <div class="passo"><span class="num">1</span><div><h3>Coletamos</h3><p>Todas as compras publicadas no PNCP no dia anterior.</p></div></div>
+        <div class="passo"><span class="num">2</span><div><h3>Filtramos</h3><p>Só peças, pneus, lubrificantes, baterias e manutenção, ainda abertas.</p></div></div>
+        <div class="passo"><span class="num">3</span><div><h3>Resumimos</h3><p>A IA lê o edital inteiro e destaca o que decide se vale participar.</p></div></div>
+        <div class="passo"><span class="num">4</span><div><h3>Você recebe</h3><p>Um e-mail por dia, antes das 7h, com os estados do seu plano.</p></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -70,58 +133,65 @@
 <section id="precos">
   <div class="faixa">
     <h2>Preços</h2>
-    <div class="grade2 planos">
+    <div class="planos">
       <div class="plano">
         <h3>Essencial</h3>
         <p class="preco">R$ 69<span>/mês</span></p>
         <ul><li>1 estado</li><li>Todas as licitações de frota do estado</li><li>Resumo de cada edital</li></ul>
+        <a class="botao" href="#teste">Testar grátis <span class="seta">→</span></a>
       </div>
       <div class="plano destaque">
-        <h3>Pro</h3>
+        <h3>Pro <span class="etiqueta">mais completo</span></h3>
         <p class="preco">R$ 129<span>/mês</span></p>
         <ul><li>Até 3 estados</li><li>Resumo completo de cada edital</li><li>Lista dos documentos exigidos para participar</li></ul>
+        <a class="botao" href="#teste">Testar grátis <span class="seta">→</span></a>
       </div>
     </div>
-    <p class="nota">Os dois planos começam com 14 dias grátis. Pagamento por Pix, boleto ou cartão, com nota fiscal.</p>
+    <p class="fonte">Os dois começam com 14 dias grátis. Depois, Pix, boleto ou cartão, com nota fiscal. Sem fidelidade.</p>
   </div>
 </section>
 
-<section id="teste" class="escuro">
+<section id="teste">
   <div class="faixa">
-    <h2>Comece seu teste grátis</h2>
-    <p>Em poucos minutos você recebe a confirmação. O primeiro boletim chega no dia útil seguinte.</p>
-    <!-- FORMULARIO: será ligado à lista da Brevo (inscrição com confirmação por e-mail). -->
-    <form class="form" action="#" onsubmit="alert('O cadastro abre em breve. Obrigado pelo interesse!'); return false;">
-      <label>Seu nome<input name="nome" required autocomplete="name"></label>
-      <label>E-mail da empresa<input name="email" type="email" required autocomplete="email"></label>
-      <label>Estado
-        <select name="uf" required>
-          <option value="">Escolha</option>
-          <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option>
-        </select>
-      </label>
-      <label class="check"><input type="checkbox" required> Aceito receber o boletim por e-mail e li a <a href="privacidade.html">política de privacidade</a>.</label>
-      <button class="botao" type="submit">Quero o teste grátis</button>
-    </form>
+    <div class="cadastro">
+      <div>
+        <h2>Comece seu teste grátis</h2>
+        <p>Preencha ao lado e confirme pelo e-mail que vamos enviar. O primeiro boletim chega no dia útil seguinte.</p>
+        <p>Não pedimos cartão. Se não gostar, é só não assinar.</p>
+      </div>
+      <!-- FORMULARIO: será ligado à lista da Brevo (inscrição com confirmação por e-mail). -->
+      <form class="form" action="#" onsubmit="alert('O cadastro abre em breve. Obrigado pelo interesse!'); return false;">
+        <label>Seu nome<input name="nome" required autocomplete="name"></label>
+        <label>E-mail da empresa<input name="email" type="email" required autocomplete="email"></label>
+        <label>Estado
+          <select name="uf" required>
+            <option value="">Escolha</option>
+            <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" required> Aceito receber o boletim por e-mail e li a <a href="privacidade.html">política de privacidade</a>.</label>
+        <button class="botao" type="submit">Quero o teste grátis <span class="seta">→</span></button>
+      </form>
+    </div>
   </div>
 </section>
 
-<section>
-  <div class="faixa">
-    <h2>Perguntas frequentes</h2>
-    <details><summary>De onde vêm as licitações?</summary><p>Do Portal Nacional de Contratações Públicas (PNCP), onde órgãos públicos de todo o país são obrigados a publicar suas compras pela Lei 14.133/2021.</p></details>
+<section id="perguntas">
+  <div class="faixa" style="max-width:880px">
+    <h2>Dúvidas</h2>
+    <details><summary>De onde vêm as licitações?</summary><p>Do Portal Nacional de Contratações Públicas (PNCP), onde os órgãos públicos de todo o país publicam suas compras, como manda a Lei 14.133/2021.</p></details>
     <details><summary>Quem escreve os resumos?</summary><p>Uma inteligência artificial lê o edital completo e resume os pontos principais. Ela pode errar, por isso todo resumo traz o link do edital original, que é o documento que vale.</p></details>
     <details><summary>Vocês participam da licitação por mim?</summary><p>Não. O FrotaLicita avisa e resume. A proposta, os documentos e a participação são da sua empresa.</p></details>
-    <details><summary>Como cancelo?</summary><p>Por um link em qualquer boletim ou respondendo ao e-mail. Sem multa e sem fidelidade.</p></details>
+    <details><summary>Como cancelo?</summary><p>Pelo link no fim de qualquer boletim ou respondendo ao e-mail. Sem multa e sem fidelidade.</p></details>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="faixa">
-    <p><b>FrotaLicita</b> · [NOME DO TITULAR] · CNPJ [__.___.___/____-__]</p>
-    <p>Contato: [contato@frotalicita.com.br] · <a href="privacidade.html">Política de privacidade</a></p>
-    <p>Serviço independente, sem vínculo com o governo ou com o PNCP.</p>
+    <a class="marca" href="./">frotalicita<span class="ponto">.</span></a>
+    <p>[NOME DO TITULAR] · CNPJ [__.___.___/____-__] · [contato@frotalicita.com.br]</p>
+    <p><a href="privacidade.html">Política de privacidade</a> · Serviço independente, sem vínculo com o governo ou com o PNCP.</p>
   </div>
 </footer>
 </body>
