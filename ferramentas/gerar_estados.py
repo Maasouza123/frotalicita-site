@@ -104,7 +104,7 @@ def main(arq, periodo):
 <div class="passo"><span class="num">2</span><div><h3>Só o que é de frota</h3><p>Peças, pneus, lubrificantes, baterias e manutenção, ainda recebendo propostas.</p></div></div>
 <div class="passo"><span class="num">3</span><div><h3>Edital resumido</h3><p>Valor, prazo, quem pode participar, documentos e pontos de atenção. Feito por IA, com link para o edital original.</p></div></div>
 </div>
-<p class="fonte">Dados públicos do Portal Nacional de Contratações Públicas (PNCP), período de {periodo}.</p>
+<p class="fonte">Dados públicos do Portal Nacional de Contratações Públicas (PNCP), período entre {periodo}.</p>
 </div></section>
 """ + RODAPE
         (pasta / f"{uf.lower()}.html").write_text(pagina)
@@ -115,7 +115,7 @@ def main(arq, periodo):
         cabeca("Licitações de frota por estado | FrotaLicita",
                "Licitações de peças, pneus, lubrificantes e manutenção de frota em todos os estados do Brasil.", "../")
         + f"""<section><div class="faixa"><h1 style="font-size:clamp(34px,5.6vw,68px)">Licitações de frota por estado</h1>
-<p class="suave">Escolha o seu estado. Empresas vencedoras no período de {periodo}, segundo o PNCP.</p>
+<p class="suave">Escolha o seu estado. Empresas vencedoras entre {periodo}, segundo o PNCP.</p>
 <div class="cartoes" style="margin-top:28px">{links}</div></div></section>""" + RODAPE)
     print("ok", len(UFS))
 
