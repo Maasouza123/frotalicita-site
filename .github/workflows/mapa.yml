@@ -23,6 +23,6 @@ jobs:
         run: |
           git config user.name "frotalicita-bot"
           git config user.email "bot@frotalicita.com.br"
-          git add mapa.js
+          git add mapa.js ferramentas/dados/abertas.json
           git commit -m "Mapa atualizado $(date +%F)" || echo "sem mudancas"
           git push

@@ -120,28 +120,40 @@ def gerar(abertas):
     print("mapa.js:", len(pings), "pontos,", dados["total_abertas"], "abertas")
 
 
-def atualizar():
-    """Licitações de frota publicadas nos últimos 7 dias que ainda aceitam propostas."""
+CACHE = DADOS / "abertas.json"
+
+
+def atualizar(max_dias=2):
+    """Mantém um arquivo com as licitações de frota abertas e busca só os dias que ainda faltam
+    (no máximo 2 por execução: no GitHub cada dia leva vários minutos). Tira as que passaram do prazo."""
     sys.path.insert(0, str(Path(__file__).parent))
     from publicadas import publicadas, normalizar
     from filtrar import eh_frota
-    hoje = (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(hours=3)).date()
-    out = {}
+    agora = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(hours=3)
+    hoje = agora.date()
+    cache = json.loads(CACHE.read_text()) if CACHE.exists() else {"dias": [], "abertas": {}}
+    feitos = 0
     for n in range(1, 8):
         dia = hoje - dt.timedelta(days=n)
-        if dia.weekday() >= 5:
+        ds = dia.strftime("%Y%m%d")
+        if dia.weekday() >= 5 or ds in cache["dias"] or feitos >= max_dias:
             continue
         try:
-            lista = publicadas(dia.strftime("%Y%m%d"), rodadas=2, espera=120)
+            lista = publicadas(ds, rodadas=2, espera=120)
         except RuntimeError as e:
-            print(dia, "pulado:", e, flush=True)  # um dia a menos no mapa é aceitável
+            print(dia, "não coletado agora, fica para a próxima:", e, flush=True)
             continue
         for r in lista:
             if eh_frota(r.get("objetoCompra")):
-                i = normalizar(r)
-                out[i["numero_controle_pncp"]] = i
-        print(dia, len(out), flush=True)
-    gerar(out)
+                it = normalizar(r)
+                cache["abertas"][it["numero_controle_pncp"]] = it
+        cache["dias"].append(ds); feitos += 1
+        print(dia, len(cache["abertas"]), flush=True)
+    limite = (hoje - dt.timedelta(days=10)).strftime("%Y%m%d")
+    cache["dias"] = sorted(d for d in cache["dias"] if d >= limite)
+    cache["abertas"] = {k: v for k, v in cache["abertas"].items() if (v.get("data_fim_vigencia") or "") > agora.isoformat()}
+    CACHE.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")))
+    gerar(cache["abertas"])
 
 
 if __name__ == "__main__":
@@ -150,5 +162,9 @@ if __name__ == "__main__":
         preparar(sys.argv[2], sys.argv[3])
     elif cmd == "gerar":
         gerar(json.loads(Path(sys.argv[2]).read_text()))
+    elif cmd == "semear":  # inicia o arquivo de abertas a partir de uma coleta local
+        ab = json.loads(Path(sys.argv[2]).read_text())
+        CACHE.write_text(json.dumps({"dias": sys.argv[3].split(","), "abertas": ab}, ensure_ascii=False, separators=(",", ":")))
+        gerar(ab)
     else:
         atualizar()
