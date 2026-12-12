@@ -1,12 +1,12 @@
 """Gera calendario-dados.js: atas de frota que vencem e compras planejadas (PCA) mês a mês.
 
-Uso: python ferramentas/gerar_calendario.py [pasta do radar-frota/data]
+Uso: python ferramentas/gerar_calendario.py [pasta com atas_frota.json e pca.json; padrão ferramentas/dados]
 Lê atas_frota.json (src/vencimentos.py) e pca.json (src/pca.py) do radar-frota.
 """
 import json, re, sys, datetime as dt, collections
 from pathlib import Path
 
-ORIG = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parent.parent.parent / "radar-frota" / "data")
+ORIG = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "dados"
 SAIDA = Path(__file__).parent.parent / "calendario-dados.js"
 FORA = re.compile(r"bra[cç]ais|extintor|refrigerad|rob[oó]tica|motosserra|ro[cç]adeira|combust[ií]ve|etanol|gasolina|"
                   r"loca[cç][aã]o de m[aá]quinas|elementos construtivos|detergente|usinagem|solda", re.I)

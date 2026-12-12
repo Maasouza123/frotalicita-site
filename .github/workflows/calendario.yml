@@ -1,0 +1,27 @@
+name: Atualizar calendário de oportunidades
+on:
+  schedule:
+    - cron: "43 22 * * 1"   # segunda, 19:43 em Brasília
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  calendario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Coletar atas de frota dos últimos 14 dias
+        run: python -u ferramentas/vencimentos.py coletar $(date -d '14 days ago' +%Y%m%d) $(date -d 'yesterday' +%Y%m%d) || true
+      - name: Gerar o calendário
+        run: python ferramentas/gerar_calendario.py
+      - name: Salvar
+        run: |
+          git config user.name "frotalicita-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add ferramentas/dados/atas_frota.json calendario-dados.js
+          git diff --cached --quiet || git commit -m "Calendário: atualização semanal"
+          git push
