@@ -49,7 +49,7 @@ def cabeca(titulo, desc, prefixo=""):
 RODAPE = """</main>
 <footer><div class="faixa">
 <a class="marca" href="../">frotalicita<span class="ponto">.</span></a>
-<p><a href="./">Licitações de frota por estado</a> · <a href="../privacidade.html">Política de privacidade</a></p>
+<p><a href="./">Licitações de frota por estado</a> · <a href="../guias/">Guias</a> · <a href="../privacidade.html">Política de privacidade</a> · <a href="../termos.html">Termos de uso</a></p>
 <p>Serviço independente, sem vínculo com o governo ou com o PNCP.</p>
 </div></footer>
 </body>
@@ -96,6 +96,7 @@ def main(arq, periodo):
 {dados}
 </div></section>
 <section style="padding-top:24px"><div class="faixa">
+<!--ABERTAS--><!--/ABERTAS-->
 {compras}
 {lista}
 <h2 style="margin-top:48px">O que você recebe</h2>
@@ -118,6 +119,8 @@ def main(arq, periodo):
 <p class="suave">Escolha o seu estado. Empresas vencedoras entre {periodo}, segundo o PNCP.</p>
 <div class="cartoes" style="margin-top:28px">{links}</div></div></section>""" + RODAPE)
     print("ok", len(UFS))
+    import estados_abertas  # preenche de novo a lista de abertas
+    estados_abertas.main()
 
 
 if __name__ == "__main__":

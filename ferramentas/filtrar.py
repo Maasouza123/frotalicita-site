@@ -20,6 +20,14 @@ NEG = re.compile(r"""
 |locacao\s+de\s+veiculos|transporte\s+escolar|seguro|pa\s+carregadeira|gerenciamento\s+(\w+\s+){0,2}(da\s+|de\s+)?manutencao|preservativ|lubrificante\s+intimo|gel\s+lubrificante|aquisicao\s+de\s+(\d+\s*(\(\s*\w+\s*\)\s*)?|um\s+|uma\s+)?(novos?\s+)?(maquinas?|veiculos?|caminh|trator|onibus|ambulancia|motoniveladora|retroescavadeira|equipamento|implemento|carreta)
 """, re.X)
 
+# fora do ramo, a não ser que o texto fale claramente de veículo (compras mistas com pneus continuam)
+NEG2 = re.compile(r"laborat|cozinha|lavanderia|refrigera[cd]|copiadora|eletrodomest|odonto|nobreak|no-break|\bups\b|estacionari"
+                  r"|mobiliario|uniforme|vestuario|grupo\s+gerador|gerador(es)?\s+de\s+energia|combustiveis\s+\(")
+FORTE = re.compile(r"pneu|veicul|automotiv|frota|caminh|onibus|motocicl|trator|ambulanc|maquinas?\s+pesad|camaras?\s+de\s+ar")
+
+
 def eh_frota(objeto: str) -> bool:
     t = norm(objeto)
-    return bool(POS.search(t)) and not NEG.search(t)
+    if not POS.search(t) or NEG.search(t):
+        return False
+    return not (NEG2.search(t) and not FORTE.search(t))
