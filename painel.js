@@ -1,7 +1,14 @@
 // Painel de exemplo: preços vencedores de pneus (dados em painel-dados.js)
 (function () {
-  const D = window.PAINEL;
-  if (!D) return;
+  const TODOS = window.PAINEL;
+  if (!TODOS) return;
+  let prod = location.hash === "#bateria" ? "bateria" : "pneu";
+  let D = TODOS.produtos[prod];
+  const TXT = {
+    pneu: { h1: "Quanto pagaram pelo pneu da sua medida", rot: "Medida", unid: "pneus",
+            lead: "Cada ponto é um item de pneu novo homologado em licitação pública nos últimos 6 meses. Escolha a medida e o estado." },
+    bateria: { h1: "Quanto pagaram pela bateria da sua amperagem", rot: "Amperagem", unid: "baterias",
+               lead: "Cada ponto é um item de bateria automotiva homologado em licitação pública nos últimos 6 meses. Escolha a amperagem e o estado." } };
   const NS = "http://www.w3.org/2000/svg";
   const $ = (id) => document.getElementById(id);
   const brl = (v) => "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -12,7 +19,18 @@
   const txt = (pai, x, y, s, at = {}) => { const t = el("text", { x, y, ...at }, pai); t.textContent = s; return t; };
   // itens: [medida, data, uf, cidade, qtd, unit, estimado, fornecedor]
   const fM = $("f-medida"), fU = $("f-uf");
-  D.medidas.forEach((m) => { const o = document.createElement("option"); o.value = m; o.textContent = m; fM.appendChild(o); });
+  function preencherMedidas() {
+    fM.textContent = "";
+    D.medidas.forEach((m) => { const o = document.createElement("option"); o.value = m; o.textContent = m; fM.appendChild(o); });
+    const t = TXT[prod];
+    $("titulo").textContent = t.h1; $("lead").textContent = t.lead; $("rot-medida").textContent = t.rot;
+    $("sub-emp").textContent = `Quantidade de ${t.unid} registrada por empresa vencedora. O número à direita é o preço mediano dela.`;
+    document.querySelectorAll(".prod button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.p === prod));
+  }
+  document.querySelectorAll(".prod button").forEach((b) => b.addEventListener("click", () => {
+    prod = b.dataset.p; D = TODOS.produtos[prod]; history.replaceState(null, "", "#" + prod);
+    fU.value = ""; preencherMedidas(); preencherUF(); tudo();
+  }));
 
   function preencherUF() {
     const ufs = {};
@@ -118,7 +136,7 @@
       const hit = el("rect", { x: 0, y, width: W, height: linhaH, fill: "transparent", tabindex: 0 }, svg);
       const on = () => {
         b.classList.add("ativo"); dica.textContent = "";
-        const t = document.createElement("b"); t.textContent = Math.round(e.q).toLocaleString("pt-BR") + " pneus"; dica.appendChild(t);
+        const t = document.createElement("b"); t.textContent = Math.round(e.q).toLocaleString("pt-BR") + " " + TXT[prod].unid; dica.appendChild(t);
         const d = document.createElement("div"); d.textContent = `${nome} · ${e.n} itens · preço mediano ${brl(mediana(e.p))}`; dica.appendChild(d);
         const r = svg.getBoundingClientRect(), c = $("c-emp").getBoundingClientRect(), k2 = r.width / W;
         dica.style.left = Math.min(c.width - 270, 20) + "px"; dica.style.top = (r.top - c.top + (y + linhaH) * k2 + 4) + "px"; dica.style.opacity = 1;
@@ -144,6 +162,6 @@
   fM.addEventListener("change", () => { preencherUF(); tudo(); });
   fU.addEventListener("change", tudo);
   let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(tudo, 150); });
-  $("atualizado").textContent = `Dados atualizados em ${data(D.gerado)}, com itens dos 6 meses anteriores.`;
-  preencherUF(); tudo();
+  $("atualizado").textContent = `Dados atualizados em ${data(TODOS.gerado)}, com itens dos 6 meses anteriores.`;
+  preencherMedidas(); preencherUF(); tudo();
 })();

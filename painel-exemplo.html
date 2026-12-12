@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Painel de preços de pneus em licitações: exemplo com dados reais | FrotaLicita</title>
-<meta name="description" content="Quanto os órgãos públicos pagaram por cada medida de pneu nos últimos 6 meses, quem venceu e quanto abaixo do estimado. Dados públicos do PNCP.">
+<title>Painel de preços de pneus e baterias em licitações: exemplo com dados reais | FrotaLicita</title>
+<meta name="description" content="Quanto os órgãos públicos pagaram por cada medida de pneu e amperagem de bateria nos últimos 6 meses, quem venceu e quanto abaixo do estimado. Dados públicos do PNCP.">
 <meta name="theme-color" content="#141619">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +19,9 @@
   .filtros { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 0 0 24px; }
   .filtros label { display: flex; flex-direction: column; gap: 6px; font: 600 13px/1 var(--largo); color: #4a4f57; }
   .filtros select { font: 500 16px var(--largo); padding: 11px 14px; border-radius: 10px; border: 1.5px solid #c9ccc2; background: #fff; color: var(--tinta); min-width: 180px; }
+  .prod { display: inline-flex; background: #fff; border: 1.5px solid #c9ccc2; border-radius: 999px; padding: 4px; align-self: end; }
+  .prod button { border: 0; background: transparent; font: 600 15px/1 var(--largo); padding: 11px 18px; border-radius: 999px; cursor: pointer; color: #4a4f57; }
+  .prod button[aria-pressed="true"] { background: var(--tinta); color: var(--faixa); }
   .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
   .kpi { background: #fff; border: 1px solid #e1e3db; border-radius: 16px; padding: 18px 20px; }
   .kpi .rot { font-size: 13.5px; color: #5a5f66; }
@@ -77,11 +80,12 @@
 <main class="painel-pg">
   <div class="faixa">
     <span class="selo">Exemplo com dados reais · Plano Pro</span>
-    <h1>Quanto pagaram pelo pneu da sua medida</h1>
-    <p class="lead">Cada ponto é um item de pneu novo homologado em licitação pública nos últimos 6 meses. Escolha a medida e o estado.</p>
+    <h1 id="titulo">Quanto pagaram pelo pneu da sua medida</h1>
+    <p class="lead" id="lead">Cada ponto é um item de pneu novo homologado em licitação pública nos últimos 6 meses. Escolha a medida e o estado.</p>
 
     <div class="filtros">
-      <label>Medida <select id="f-medida"></select></label>
+      <div class="prod" role="group" aria-label="Produto"><button type="button" data-p="pneu" aria-pressed="true">Pneus</button><button type="button" data-p="bateria" aria-pressed="false">Baterias</button></div>
+      <label><span id="rot-medida">Medida</span> <select id="f-medida"></select></label>
       <label>Estado <select id="f-uf"></select></label>
     </div>
 
@@ -107,7 +111,7 @@
     <div class="duas">
       <div class="cartao" id="c-emp">
         <h2>Quem mais vendeu esta medida</h2>
-        <p class="sub">Quantidade de pneus registrada por empresa vencedora. O número à direita é o preço mediano dela.</p>
+        <p class="sub" id="sub-emp">Quantidade de pneus registrada por empresa vencedora. O número à direita é o preço mediano dela.</p>
         <svg id="g-emp" role="img" aria-label="Barras com as empresas que mais venderam a medida" width="100%"></svg>
         <div class="pn-dica" id="dica-emp" role="status"></div>
       </div>
@@ -128,7 +132,8 @@
       <ul class="avisos">
         <li>Os dados são públicos e vêm do PNCP. Só aparecem os órgãos que publicam o resultado por lá, e muitos municípios ainda não publicam tudo.</li>
         <li>O PNCP mostra quem venceu, mas não quem participou e perdeu.</li>
-        <li>Preço não diz a marca. Um pneu premium e um de entrada da mesma medida aparecem juntos. Leia o edital.</li>
+        <li>Preço não diz a marca. Um produto premium e um de entrada da mesma medida aparecem juntos. Leia o edital.</li>
+        <li>Nomes de MEI e de pessoa física, que costumam trazer o nome de uma pessoa, aparecem como "MEI ou pessoa física (nome omitido)".</li>
         <li>Itens abaixo da metade ou acima de 2,5 vezes a mediana da medida foram retirados, porque costumam ser erro de cadastro ou outro produto.</li>
         <li id="atualizado"></li>
       </ul>
