@@ -35,7 +35,7 @@ def cabeca(titulo, desc, prefixo=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titulo)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <link rel="stylesheet" href="{prefixo}estilo.css">
 </head>
 <body>
@@ -82,7 +82,7 @@ def main(arq, periodo):
         n = empresas.get(uf, 0)
         top = ", ".join(cidade(c) for c, _ in cidades[uf].most_common(8) if c)
         ex = "".join(f"<li><b>{html.escape(cidade(c))}:</b> {html.escape(corta(o).capitalize())}</li>" for c, o in exemplos[uf])
-        dados = (f"<div class='numeros' style='margin-top:28px'><div class='bloco'><p class='n'>{n}</p>"
+        dados = (f"<div class='numeros' style='margin-top:28px'><div class='bloco'><p class='n'>{f'{n:,}'.replace(',', '.')}</p>"
                  f"<p class='suave'>empresas venceram licitações de frota {p} {nome} entre {periodo}</p></div></div>") if n else ""
         compras = (f"<h2 style='margin-top:48px'>Quem está comprando</h2>"
                    f"<p class='suave'>Cidades {p} {nome} onde órgãos públicos fecharam compras de frota no período: {html.escape(top)}.</p>") if top else ""
@@ -109,7 +109,7 @@ def main(arq, periodo):
 """ + RODAPE
         (pasta / f"{uf.lower()}.html").write_text(pagina)
     links = "".join(f"<a class='bloco' style='text-decoration:none;color:inherit' href='{uf.lower()}.html'>"
-                    f"<h3 style='margin:0'>{nome}</h3><p class='suave' style='margin:0'>{empresas.get(uf, 0)} empresas vencedoras</p></a>"
+                    f"<h3 style='margin:0'>{nome}</h3><p class='suave' style='margin:0'>{f'{empresas.get(uf, 0):,}'.replace(',', '.')} empresas vencedoras</p></a>"
                     for uf, nome in sorted(UFS.items(), key=lambda x: x[1]))
     (pasta / "index.html").write_text(
         cabeca("Licitações de frota por estado | FrotaLicita",
