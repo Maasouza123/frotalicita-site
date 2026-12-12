@@ -38,7 +38,7 @@
         <a class="botao fantasma" href="#boletim">Ver um boletim</a>
       </div>
       <div class="contador">
-        <b id="total">129</b>
+        <span class="num-vivo"><span class="vivo" aria-hidden="true"></span><b id="total">129</b></span>
         <span id="total-txt">licitações de frota abertas nesta semana no Brasil, segundo o PNCP</span>
       </div>
     </div>
@@ -51,6 +51,11 @@
     </div>
   </div>
 </section>
+
+<div class="ticker" aria-hidden="true">
+  <span class="ticker-rot"><i></i><span class="longo">Abertas agora no PNCP</span><span class="curto">Ao vivo</span></span>
+  <div class="ticker-janela"><div class="ticker-trilho" id="ticker"></div></div>
+</div>
 
 <div class="ramos">
   <div class="faixa">
@@ -77,6 +82,7 @@
       <p class="suave" id="plano-nota">No Pro, cada licitação também traz a lista de documentos exigidos.</p>
     </div>
 
+    <div class="notif" id="notif" aria-hidden="true"><span class="ico">f.</span><div><b>FrotaLicita</b><span>Novo boletim: licitações de frota do seu estado</span></div><small>6h02</small></div>
     <article class="email" id="email" aria-label="Exemplo de boletim">
       <div class="cab"><strong>frotalicita.</strong><span>Paraná, quarta-feira, 6h02</span></div>
       <div class="corpo">
@@ -102,6 +108,10 @@
       <div class="passo"><span class="num">2</span><h3>Filtramos</h3><p>Ficam só as de frota que ainda aceitam propostas.</p></div>
       <div class="passo"><span class="num">3</span><h3>Resumimos</h3><p>A IA lê o edital inteiro e separa o que importa para decidir.</p></div>
       <div class="passo"><span class="num">4</span><h3>Você recebe</h3><p>Antes das 7h, com os estados do seu plano.</p></div>
+    </div>
+    <div class="madrugada" aria-hidden="true">
+      <div class="relogio"><span id="hora">04:07</span><small id="hora-txt">o robô começa a coletar</small></div>
+      <div class="barra-prog"><i id="prog"></i></div>
     </div>
   </div>
 </section>
@@ -225,5 +235,6 @@
 
 <script src="mapa.js"></script>
 <script src="app.js"></script>
+<script src="animacoes.js"></script>
 </body>
 </html>
