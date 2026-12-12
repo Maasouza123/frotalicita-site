@@ -131,7 +131,12 @@ def atualizar():
         dia = hoje - dt.timedelta(days=n)
         if dia.weekday() >= 5:
             continue
-        for r in publicadas(dia.strftime("%Y%m%d")):
+        try:
+            lista = publicadas(dia.strftime("%Y%m%d"), rodadas=2, espera=120)
+        except RuntimeError as e:
+            print(dia, "pulado:", e, flush=True)  # um dia a menos no mapa é aceitável
+            continue
+        for r in lista:
             if eh_frota(r.get("objetoCompra")):
                 i = normalizar(r)
                 out[i["numero_controle_pncp"]] = i
