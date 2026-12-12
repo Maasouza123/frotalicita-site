@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de preços de pneus em licitações: exemplo com dados reais | FrotaLicita</title>
+<meta name="description" content="Quanto os órgãos públicos pagaram por cada medida de pneu nos últimos 6 meses, quem venceu e quanto abaixo do estimado. Dados públicos do PNCP.">
+<meta name="theme-color" content="#141619">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<style>
+  .painel-pg { background: var(--papel); color: var(--tinta); padding: 48px 0 80px; }
+  .painel-pg h2, .painel-pg h1 { max-width: none; }
+  .painel-pg h1 { font-size: clamp(30px, 4vw, 46px); font-stretch: 115%; line-height: 1.05; margin: 0 0 10px; }
+  .painel-pg .lead { color: #4a4f57; max-width: 720px; margin: 0 0 24px; }
+  .selo { display: inline-block; font: 700 12px/1 var(--largo); letter-spacing: .08em; text-transform: uppercase; background: var(--tinta); color: var(--faixa); padding: 7px 11px; border-radius: 999px; margin-bottom: 16px; }
+  .filtros { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 0 0 24px; }
+  .filtros label { display: flex; flex-direction: column; gap: 6px; font: 600 13px/1 var(--largo); color: #4a4f57; }
+  .filtros select { font: 500 16px var(--largo); padding: 11px 14px; border-radius: 10px; border: 1.5px solid #c9ccc2; background: #fff; color: var(--tinta); min-width: 180px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+  .kpi { background: #fff; border: 1px solid #e1e3db; border-radius: 16px; padding: 18px 20px; }
+  .kpi .rot { font-size: 13.5px; color: #5a5f66; }
+  .kpi .val { font-size: 30px; font-weight: 800; font-stretch: 110%; line-height: 1.15; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .kpi .det { font-size: 13px; color: #6b7078; margin-top: 2px; }
+  .cartao { background: #fff; border: 1px solid #e1e3db; border-radius: 16px; padding: 20px 22px; margin-bottom: 18px; position: relative; }
+  .cartao h2 { max-width: none; font-size: 19px; font-stretch: 105%; margin: 0 0 4px; }
+  .cartao .sub { font-size: 14px; color: #5a5f66; margin: 0 0 10px; }
+  .legenda { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13.5px; color: #3a3f46; margin: 0 0 6px; }
+  .legenda { line-height: 1.3; row-gap: 8px; }
+  .legenda span { display: inline-flex; align-items: center; gap: 7px; }
+  .legenda i { display: inline-block; }
+  .k-ponto { width: 9px; height: 9px; border-radius: 50%; background: #257de0; }
+  .k-linha { width: 16px; height: 0; border-top: 2px dashed #f47230; }
+  .k-linha.azul { border-top: 2px solid #257de0; }
+  .duas { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
+  .duas > * { min-width: 0; }
+  svg text { font-family: var(--largo); }
+  .eixo text { fill: #6b7078; font-size: 12px; }
+  .grade line { stroke: #eceee8; }
+  .rotulo { fill: #1b1d21; font-size: 12.5px; font-weight: 600; }
+  .pn-ponto { fill: #257de0; stroke: #fff; stroke-width: 2px; }
+  .pn-ponto.ativo { stroke: #1b1d21; }
+  .barra { fill: #257de0; }
+  .barra:hover, .barra.ativo { fill: #1a63b8; }
+  .pn-dica { position: absolute; pointer-events: none; background: #1b1d21; color: #eef0ea; border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.45; max-width: 260px; opacity: 0; transition: opacity .12s; z-index: 5; }
+  .pn-dica b { font-size: 16px; color: #fff; }
+  .pn-dica .s { color: #b8bdc4; }
+  table.tab { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .tab th { text-align: left; font-weight: 600; color: #5a5f66; border-bottom: 1.5px solid #d9dcd2; padding: 8px 8px 8px 0; }
+  .tab td { border-bottom: 1px solid #eceee8; padding: 8px 8px 8px 0; }
+  .tab td.pn-n, .tab th.pn-n { text-align: right; white-space: nowrap; }
+  .tab td:first-child { white-space: nowrap; }
+  .rolar { overflow-x: auto; }
+  .avisos { font-size: 14px; color: #4a4f57; }
+  .avisos li { margin-bottom: 6px; }
+  .cta { background: var(--asfalto); color: var(--texto); border-radius: 20px; padding: 28px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; margin-top: 26px; }
+  .cta p { margin: 0; max-width: 560px; }
+  @media (max-width: 900px) { .kpis { grid-template-columns: 1fr 1fr; } .duas { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .kpi .val { font-size: 19px; white-space: nowrap; } .kpi { padding: 14px; } .tab { font-size: 13px; } .filtros select { min-width: 0; width: 100%; } .filtros label { flex: 1 1 140px; } }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="faixa">
+    <a class="marca" href="./">frotalicita<span class="ponto">.</span></a>
+    <nav class="menu" aria-label="Seções">
+      <a href="./#servicos">Relatórios</a>
+      <a href="./#precos">Preços</a>
+    </nav>
+    <a class="botao pequeno" href="./#teste">Testar grátis</a>
+  </div>
+</header>
+
+<main class="painel-pg">
+  <div class="faixa">
+    <span class="selo">Exemplo com dados reais · Plano Pro</span>
+    <h1>Quanto pagaram pelo pneu da sua medida</h1>
+    <p class="lead">Cada ponto é um item de pneu novo homologado em licitação pública nos últimos 6 meses. Escolha a medida e o estado.</p>
+
+    <div class="filtros">
+      <label>Medida <select id="f-medida"></select></label>
+      <label>Estado <select id="f-uf"></select></label>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="rot">Preço vencedor (mediana)</div><div class="val" id="k-venc">–</div><div class="det" id="k-faixa"></div></div>
+      <div class="kpi"><div class="rot">Estimado pelo órgão (mediana)</div><div class="val" id="k-est">–</div><div class="det">o que o órgão esperava pagar</div></div>
+      <div class="kpi"><div class="rot">Desconto sobre o estimado</div><div class="val" id="k-desc">–</div><div class="det">mediana dos itens</div></div>
+      <div class="kpi"><div class="rot">Itens homologados</div><div class="val" id="k-n">–</div><div class="det" id="k-cid"></div></div>
+    </div>
+
+    <div class="cartao" id="c-tempo">
+      <h2>Preço vencedor ao longo do tempo</h2>
+      <p class="sub">Preço unitário de cada item vencido. Passe o dedo ou o mouse nos pontos.</p>
+      <div class="legenda" aria-hidden="true">
+        <span><i class="k-ponto"></i>Preço vencedor de um item</span>
+        <span><i class="k-linha azul"></i>Mediana vencedora</span>
+        <span><i class="k-linha"></i>Mediana estimada pelos órgãos</span>
+      </div>
+      <svg id="g-tempo" role="img" aria-label="Gráfico de pontos do preço vencedor por data" width="100%"></svg>
+      <div class="pn-dica" id="dica-tempo" role="status"></div>
+    </div>
+
+    <div class="duas">
+      <div class="cartao" id="c-emp">
+        <h2>Quem mais vendeu esta medida</h2>
+        <p class="sub">Quantidade de pneus registrada por empresa vencedora. O número à direita é o preço mediano dela.</p>
+        <svg id="g-emp" role="img" aria-label="Barras com as empresas que mais venderam a medida" width="100%"></svg>
+        <div class="pn-dica" id="dica-emp" role="status"></div>
+      </div>
+      <div class="cartao">
+        <h2>Últimos resultados</h2>
+        <p class="sub">Os 12 mais recentes da seleção.</p>
+        <div class="rolar">
+          <table class="tab">
+            <thead><tr><th>Data</th><th>Cidade</th><th class="pn-n">Qtd</th><th class="pn-n">Preço</th><th>Empresa</th></tr></thead>
+            <tbody id="t-ult"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="cartao">
+      <h2>Antes de usar estes números</h2>
+      <ul class="avisos">
+        <li>Os dados são públicos e vêm do PNCP. Só aparecem os órgãos que publicam o resultado por lá, e muitos municípios ainda não publicam tudo.</li>
+        <li>O PNCP mostra quem venceu, mas não quem participou e perdeu.</li>
+        <li>Preço não diz a marca. Um pneu premium e um de entrada da mesma medida aparecem juntos. Leia o edital.</li>
+        <li>Itens abaixo da metade ou acima de 2,5 vezes a mediana da medida foram retirados, porque costumam ser erro de cadastro ou outro produto.</li>
+        <li id="atualizado"></li>
+      </ul>
+    </div>
+
+    <div class="cta">
+      <p><b>No plano Pro</b> você recebe todo mês os preços vencedores e os concorrentes do seu estado, além das licitações de frota todo dia útil.</p>
+      <a class="botao" href="./#teste">Testar 14 dias grátis</a>
+    </div>
+  </div>
+</main>
+
+<script src="painel-dados.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>

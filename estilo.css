@@ -228,3 +228,4 @@ h2 + .exemplo, h2 + .cartoes { margin-top: 20px; }
 .servico .no-plano { font: 600 12px/1 var(--largo); color: var(--suave); }
 @media (min-width: 1101px) { .plano .preco { font-size: 44px; white-space: nowrap; } }
 @media (max-width: 1100px) and (min-width: 901px) { .planos { grid-template-columns: 1fr 1fr; } }
+.ver-painel { margin: 28px 0 8px; }
