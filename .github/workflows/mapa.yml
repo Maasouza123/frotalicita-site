@@ -18,7 +18,7 @@ jobs:
           for i in 1 2 3; do
             curl -s -m 30 -o /dev/null -w "PNCP: %{http_code} em %{time_total}s\n" "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261210&dataFinal=20261210&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=10" || echo "PNCP: sem resposta"
           done
-      - run: python ferramentas/gerar_mapa.py atualizar
+      - run: python -u ferramentas/gerar_mapa.py atualizar
       - name: Salvar mapa
         run: |
           git config user.name "frotalicita-bot"
