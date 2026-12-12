@@ -234,3 +234,4 @@ h2 + .exemplo, h2 + .cartoes { margin-top: 20px; }
 .email .acoes-email a { color: #1b1d21; text-decoration: underline; }
 .email .acoes-email .so-pro { display: inline; opacity: 1; }
 .email.essencial .acoes-email .so-pro { display: none; }
+.form .opc { font-weight: 400; color: #5b606a; font-size: 13px; }
