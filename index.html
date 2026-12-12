@@ -71,7 +71,7 @@
       <p>Cada licitação chega com o que decide se vale participar: valor, prazo, quem pode concorrer e o que pode dar errado. Você não precisa abrir o edital de 200 páginas para saber se é para você.</p>
       <p>Os resumos são feitos por inteligência artificial e trazem sempre o link do edital original, que é o documento que vale.</p>
       <div class="plano-troca" role="group" aria-label="Ver o boletim do plano">
-        <button type="button" data-plano="essencial" aria-pressed="false">Essencial</button>
+        <button type="button" data-plano="essencial" aria-pressed="false">Básico</button>
         <button type="button" data-plano="pro" aria-pressed="true">Pro</button>
       </div>
       <p class="suave" id="plano-nota">No Pro, cada licitação também traz a lista de documentos exigidos.</p>
@@ -115,28 +115,28 @@
 <section id="servicos">
   <div class="faixa">
     <h2>Além do aviso: o que ajuda a ganhar</h2>
-    <p class="suave sub-servicos">Relatórios novos, feitos com os resultados que os próprios órgãos publicam no PNCP. Estão em lançamento: quem faz o teste grátis recebe uma amostra do seu estado.</p>
+    <p class="suave sub-servicos">Relatórios feitos com os resultados que os próprios órgãos publicam no PNCP. Preços e concorrentes vêm no Pro; atas e compras do ano que vem, no Completo. No teste grátis você recebe uma amostra do seu estado.</p>
     <div class="servicos">
       <article class="servico">
-        <span class="etq">Preços vencedores</span>
+        <div class="cab"><span class="etq">Preços vencedores</span><span class="no-plano">Pro e Completo</span></div>
         <h3>Quanto ganhou o pneu da sua medida</h3>
         <p>Menor, mediano e maior preço homologado por medida de pneu e por amperagem de bateria, comparados ao preço que o órgão estimou.</p>
         <p class="dado"><b>R$ 1.424,99</b> foi o preço mediano que venceu para o pneu 275/80 R22.5 nos últimos 6 meses, contra R$ 2.373,20 estimados pelos órgãos. 286 itens.</p>
       </article>
       <article class="servico">
-        <span class="etq">Concorrentes da região</span>
+        <div class="cab"><span class="etq">Concorrentes da região</span><span class="no-plano">Pro e Completo</span></div>
         <h3>Quem está levando as licitações do seu estado</h3>
         <p>Ranking das empresas que mais venceram no seu ramo e estado: valor, cidades onde ganharam, porte e desconto médio sobre o estimado.</p>
         <p class="dado">No Paraná, <b>5 empresas</b> ficaram com 61% do valor em pneus nos últimos 6 meses. Em São Paulo, 65%.</p>
       </article>
       <article class="servico">
-        <span class="etq">Atas vencendo</span>
+        <div class="cab"><span class="etq">Atas vencendo</span><span class="no-plano">Completo</span></div>
         <h3>A próxima licitação, meses antes</h3>
         <p>Lista das atas de registro de preço de frota que terminam nos próximos meses. Quando a ata vence, o órgão costuma comprar de novo.</p>
         <p class="dado">No Paraná, <b>cerca de 130 compras</b> de frota têm ata terminando nos próximos 4 meses. Vem com a data, o órgão e o objeto.</p>
       </article>
       <article class="servico">
-        <span class="etq">Compras de 2027</span>
+        <div class="cab"><span class="etq">Compras de 2027</span><span class="no-plano">Completo</span></div>
         <h3>O que os órgãos planejam comprar no ano que vem</h3>
         <p>Os planos anuais de compras publicados no PNCP: quem vai comprar pneus, baterias, lubrificantes e peças, quanto prevê gastar e em que mês.</p>
         <p class="dado">Em São Paulo, <b>162 órgãos</b> já preveem comprar pneus em 2027, somando R$ 63 milhões. É planejamento, não licitação aberta.</p>
@@ -151,19 +151,25 @@
     <h2>Preços</h2>
     <div class="planos">
       <div class="plano">
-        <h3>Essencial</h3>
-        <p class="preco">R$ 69<span> por mês</span></p>
-        <ul><li>1 estado</li><li>Todas as licitações de frota do estado</li><li>Resumo de cada edital</li></ul>
-        <a class="botao fantasma" href="#teste">Testar o Essencial</a>
+        <h3>Básico</h3>
+        <p class="preco">R$ 39,90<span> por mês</span></p>
+        <ul><li>1 estado</li><li>Todas as licitações de frota do estado</li><li>Resumo de cada edital feito por IA</li></ul>
+        <a class="botao fantasma" href="#teste">Testar o Básico</a>
       </div>
       <div class="plano destaque">
         <h3>Pro</h3>
-        <p class="preco">R$ 129<span> por mês</span></p>
-        <ul><li>Até 3 estados</li><li>Resumo completo de cada edital</li><li>Lista dos documentos exigidos para participar</li></ul>
+        <p class="preco">R$ 89<span> por mês</span></p>
+        <ul><li>Até 3 estados</li><li>Tudo do Básico</li><li>Lista dos documentos exigidos para participar</li><li>Preços vencedores, todo mês</li><li>Concorrentes da região, todo mês</li></ul>
         <a class="botao" href="#teste">Testar o Pro</a>
       </div>
+      <div class="plano">
+        <h3>Completo</h3>
+        <p class="preco">R$ 149<span> por mês</span></p>
+        <ul><li>Todos os estados</li><li>Tudo do Pro</li><li>Atas vencendo, toda semana</li><li>Compras planejadas para o ano que vem</li><li>Pedido de preço de uma medida específica</li><li>Aviso por WhatsApp (em breve)</li></ul>
+        <a class="botao fantasma" href="#teste">Testar o Completo</a>
+      </div>
     </div>
-    <p class="fonte">Os dois começam com 14 dias grátis, sem cartão. Depois, Pix, boleto ou cartão, com nota fiscal. Sem fidelidade.</p>
+    <p class="fonte">Os três começam com 14 dias grátis, sem cartão. Depois, Pix, boleto ou cartão, com nota fiscal. Sem fidelidade.</p>
   </div>
 </section>
 

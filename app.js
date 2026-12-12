@@ -29,7 +29,7 @@
       document.querySelectorAll(".plano-troca button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
       email.classList.toggle("essencial", !pro);
       nota.textContent = pro ? "No Pro, cada licitação também traz a lista de documentos exigidos."
-                             : "No Essencial, você recebe o resumo de cada licitação do seu estado.";
+                             : "No Básico, você recebe o resumo de cada licitação do seu estado.";
     });
   });
 
