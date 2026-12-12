@@ -5,6 +5,8 @@ Lê atas_frota.json (src/vencimentos.py) e pca.json (src/pca.py) do radar-frota.
 """
 import json, re, sys, datetime as dt, collections
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+from filtrar import eh_frota
 
 ORIG = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "dados"
 SAIDA = Path(__file__).parent.parent / "calendario-dados.js"
@@ -37,11 +39,11 @@ def gerar():
             fim = dt.date.fromisoformat(a["fim"][:10])
         except Exception:
             continue
-        if not (hoje <= fim < fim_jan) or not a.get("uf") or FORA.search(a["objeto"]) or a["compra"] in vistos:
+        if not (hoje <= fim < fim_jan) or not a.get("uf") or FORA.search(a["objeto"]) or not eh_frota(a["objeto"]) or a["compra"] in vistos:
             continue
         vistos.add(a["compra"])
         atas.append([ramo(a["objeto"]), a["uf"], (a.get("municipio") or "").title(), (a.get("orgao") or "").title(),
-                     limpo(a["objeto"]), fim.isoformat(), round(a.get("valor") or 0), a["compra"]])
+                     limpo(a["objeto"], 110), fim.isoformat(), round(a.get("valor") or 0)])
     p = json.loads((ORIG / "pca.json").read_text())
     agg = collections.defaultdict(lambda: [0.0, 0])
     for i in p["itens"]:

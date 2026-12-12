@@ -1,5 +1,5 @@
 // Calendário de oportunidades (dados em calendario-dados.js)
-// atas: [ramo, uf, cidade, orgao, objeto, fim(AAAA-MM-DD), valor, compra]
+// atas: [ramo, uf, cidade, orgao, objeto, fim(AAAA-MM-DD), valor]
 // pca:  [ramo, uf, cidade, orgao, mes(AAAA-MM), valor, itens]
 (function () {
   const C = window.CALENDARIO;
