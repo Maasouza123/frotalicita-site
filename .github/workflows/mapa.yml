@@ -1,0 +1,23 @@
+name: Atualizar mapa das licitacoes abertas
+on:
+  schedule:
+    - cron: "17 10 * * 1-5"   # 07:17 em Brasília, dias úteis
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  mapa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python ferramentas/gerar_mapa.py atualizar
+      - name: Salvar mapa
+        run: |
+          git config user.name "frotalicita-bot"
+          git config user.email "bot@frotalicita.com.br"
+          git add mapa.js
+          git commit -m "Mapa atualizado $(date +%F)" || echo "sem mudancas"
+          git push

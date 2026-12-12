@@ -1,8 +1,11 @@
 """Gera mapa.js: contorno dos estados (SVG simplificado) + licitações de frota abertas na semana + números por estado.
 
-Uso: python ferramentas/gerar_mapa.py GEOJSON_ESTADOS MUNICIPIOS_CSV ABERTAS_JSON VENCEDORES_JSON
+Uso:
+  python ferramentas/gerar_mapa.py preparar GEOJSON_ESTADOS VENCEDORES_JSON   # contornos e empresas por estado (raro)
+  python ferramentas/gerar_mapa.py atualizar                                  # busca no PNCP as abertas e grava mapa.js
+  python ferramentas/gerar_mapa.py gerar ABERTAS_JSON                         # grava mapa.js a partir de um arquivo
   GEOJSON_ESTADOS: brazil-states.geojson (Code for America, licença MIT)
-  MUNICIPIOS_CSV: municipios.csv (kelvins/municipios-brasileiros, licença MIT)
+  dados/municipios.csv: kelvins/municipios-brasileiros (licença MIT)
 """
 import csv, json, math, re, sys, unicodedata, datetime as dt
 from pathlib import Path
@@ -58,18 +61,41 @@ def caminho(geom, tol=1.1):
     return "".join(partes)
 
 
-def main(geo, mun, abertas, venc):
+DADOS = Path(__file__).parent / "dados"
+RAIZ = Path(__file__).parent.parent
+COD_UF = {"12": "AC", "27": "AL", "16": "AP", "13": "AM", "29": "BA", "23": "CE", "53": "DF", "32": "ES", "52": "GO",
+          "21": "MA", "51": "MT", "50": "MS", "31": "MG", "15": "PA", "25": "PB", "41": "PR", "26": "PE", "22": "PI",
+          "33": "RJ", "24": "RN", "43": "RS", "11": "RO", "14": "RR", "42": "SC", "35": "SP", "28": "SE", "17": "TO"}
+
+
+def preparar(geo, venc):
     g = json.loads(Path(geo).read_text())
     estados = {f["properties"]["sigla"]: {"nome": f["properties"]["name"], "d": caminho(f["geometry"])} for f in g["features"]}
-    cod_uf = {"12": "AC", "27": "AL", "16": "AP", "13": "AM", "29": "BA", "23": "CE", "53": "DF", "32": "ES", "52": "GO",
-              "21": "MA", "51": "MT", "50": "MS", "31": "MG", "15": "PA", "25": "PB", "41": "PR", "26": "PE", "22": "PI",
-              "33": "RJ", "24": "RN", "43": "RS", "11": "RO", "14": "RR", "42": "SC", "35": "SP", "28": "SE", "17": "TO"}
+    (DADOS / "estados_svg.json").write_text(json.dumps(estados, ensure_ascii=False, separators=(",", ":")))
+    empresas = {}
+    for e in json.loads(Path(venc).read_text()).values():
+        for uf in e["ufs"]:
+            empresas[uf] = empresas.get(uf, 0) + 1
+    (DADOS / "empresas_uf.json").write_text(json.dumps(empresas, sort_keys=True))
+    print("dados preparados")
+
+
+def nome_cidade(c):
+    t = c.title()
+    for p in ("De", "Do", "Da", "Dos", "Das", "E"):
+        t = t.replace(f" {p} ", f" {p.lower()} ")
+    return t
+
+
+def gerar(abertas):
+    estados = json.loads((DADOS / "estados_svg.json").read_text())
+    empresas = json.loads((DADOS / "empresas_uf.json").read_text())
     coords = {}
-    for r in csv.DictReader(open(mun, encoding="utf-8")):
-        coords[(norm(r["nome"]), cod_uf[r["codigo_uf"]])] = (float(r["longitude"]), float(r["latitude"]))
-    agora = dt.datetime.now().isoformat()
+    for r in csv.DictReader(open(DADOS / "municipios.csv", encoding="utf-8")):
+        coords[(norm(r["nome"]), COD_UF[r["codigo_uf"]])] = (float(r["longitude"]), float(r["latitude"]))
+    agora = (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(hours=3)).isoformat()  # horário de Brasília
     pings, por_uf = [], {}
-    for a in json.loads(Path(abertas).read_text()).values():
+    for a in abertas.values():
         uf, cid = a.get("uf"), a.get("municipio_nome") or ""
         if not uf or (a.get("data_fim_vigencia") or "") < agora:
             continue
@@ -81,21 +107,43 @@ def main(geo, mun, abertas, venc):
         ramo = next((n for n, rx in RAMOS if re.search(rx, t)), "Frota")
         x, y = xy(*c)
         fim = a.get("data_fim_vigencia") or ""
-        pings.append({"x": round(x, 1), "y": round(y, 1), "uf": uf, "cid": cid.title().replace(" De ", " de ").replace(" Do ", " do ").replace(" Da ", " da ").replace(" Dos ", " dos ").replace(" Das ", " das "),
+        pings.append({"x": round(x, 1), "y": round(y, 1), "uf": uf, "cid": nome_cidade(cid),
                       "ramo": ramo, "valor": a.get("valor_global") or 0,
                       "prazo": f"{fim[8:10]}/{fim[5:7]}" if len(fim) >= 10 else ""})
-    empresas = {}
-    for e in json.loads(Path(venc).read_text()).values():
-        for uf in e["ufs"]:
-            empresas[uf] = empresas.get(uf, 0) + 1
-    # ordem de entrada na animação: alterna estados, maiores valores primeiro dentro de cada estado
     pings.sort(key=lambda p: -p["valor"])
+    if not pings:
+        raise SystemExit("nenhuma licitação aberta encontrada: mapa.js mantido como estava")
     dados = {"w": W, "h": H, "estados": estados, "pings": pings[:160],
              "abertas": por_uf, "empresas": empresas, "total_abertas": sum(por_uf.values()),
-             "atualizado": dt.date.today().strftime("%d/%m/%Y")}
-    Path("mapa.js").write_text("window.MAPA=" + json.dumps(dados, ensure_ascii=False, separators=(",", ":")) + ";\n")
-    print("mapa.js", round(Path("mapa.js").stat().st_size / 1024), "KB,", len(pings), "pings,", dados["total_abertas"], "abertas")
+             "atualizado": (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(hours=3)).strftime("%d/%m/%Y")}
+    (RAIZ / "mapa.js").write_text("window.MAPA=" + json.dumps(dados, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    print("mapa.js:", len(pings), "pontos,", dados["total_abertas"], "abertas")
+
+
+def atualizar():
+    """Licitações de frota publicadas nos últimos 7 dias que ainda aceitam propostas."""
+    sys.path.insert(0, str(Path(__file__).parent))
+    from publicadas import publicadas, normalizar
+    from filtrar import eh_frota
+    hoje = (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(hours=3)).date()
+    out = {}
+    for n in range(1, 8):
+        dia = hoje - dt.timedelta(days=n)
+        if dia.weekday() >= 5:
+            continue
+        for r in publicadas(dia.strftime("%Y%m%d")):
+            if eh_frota(r.get("objetoCompra")):
+                i = normalizar(r)
+                out[i["numero_controle_pncp"]] = i
+        print(dia, len(out), flush=True)
+    gerar(out)
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:5])
+    cmd = sys.argv[1]
+    if cmd == "preparar":
+        preparar(sys.argv[2], sys.argv[3])
+    elif cmd == "gerar":
+        gerar(json.loads(Path(sys.argv[2]).read_text()))
+    else:
+        atualizar()
