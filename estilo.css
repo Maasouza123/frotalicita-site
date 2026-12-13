@@ -301,3 +301,5 @@ h2 + .exemplo, h2 + .cartoes { margin-top: 20px; }
 .ticker-rot .curto { display: none; }
 @media (max-width: 520px) { .ticker-rot .longo { display: none; } .ticker-rot .curto { display: inline; } .ticker-rot { padding: 0 12px; } }
 .num-vivo { display: inline-flex; align-items: center; gap: 12px; flex: none; }
+.form .form-msg { margin: 0; padding: 14px 16px; border-radius: 12px; background: #e3f5c4; color: var(--tinta); font-size: 15px; line-height: 1.5; }
+.form .form-msg.erro { background: #ffe1dc; }
