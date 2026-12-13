@@ -303,3 +303,5 @@ h2 + .exemplo, h2 + .cartoes { margin-top: 20px; }
 .num-vivo { display: inline-flex; align-items: center; gap: 12px; flex: none; }
 .form .form-msg { margin: 0; padding: 14px 16px; border-radius: 12px; background: #e3f5c4; color: var(--tinta); font-size: 15px; line-height: 1.5; }
 .form .form-msg.erro { background: #ffe1dc; }
+.plano .assinar { display: block; margin-top: 12px; text-align: center; font-weight: 700; font-size: 14px; color: inherit; }
+.plano .assinar[hidden] { display: none; }
