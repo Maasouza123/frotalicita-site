@@ -305,3 +305,31 @@ h2 + .exemplo, h2 + .cartoes { margin-top: 20px; }
 .form .form-msg.erro { background: #ffe1dc; }
 .plano .assinar { display: block; margin-top: 12px; text-align: center; font-weight: 700; font-size: 14px; color: inherit; }
 .plano .assinar[hidden] { display: none; }
+
+/* topo com foto: estrada vista de cima (Pexels), coberta por uma camada escura para o texto continuar legível.
+   Se a foto não carregar, fica o asfalto de sempre. */
+.hero.principal {
+  background-color: var(--asfalto);
+  background-image:
+    linear-gradient(90deg, rgba(20, 22, 25, .94) 0%, rgba(20, 22, 25, .80) 55%, rgba(20, 22, 25, .70) 100%),
+    linear-gradient(180deg, rgba(20, 22, 25, 0) 70%, var(--asfalto) 100%),
+    url("https://images.pexels.com/photos/4036754/pexels-photo-4036754.jpeg?auto=compress&cs=tinysrgb&w=1920");
+  background-size: cover; background-position: center;
+}
+@media (max-width: 900px) {
+  .hero.principal { background-image:
+    linear-gradient(180deg, rgba(20, 22, 25, .88) 0%, rgba(20, 22, 25, .80) 60%, var(--asfalto) 100%),
+    url("https://images.pexels.com/photos/4036754/pexels-photo-4036754.jpeg?auto=compress&cs=tinysrgb&w=1000"); }
+}
+
+/* seções claras: papel em vez de asfalto, para a página respirar */
+.claro {
+  --texto: var(--tinta); --suave: #545a61; --linha: #d5d8cf; --asfalto: var(--papel); --asfalto-2: #ffffff;
+  --verde-texto: #4a5d00;
+  background: var(--papel); color: var(--tinta);
+}
+.claro .grande b, .claro .relogio span, .claro summary::after { color: var(--verde-texto); }
+.claro .passo .num { border-color: var(--verde-texto); color: var(--verde-texto); }
+.claro .passo.aceso .num { background: var(--faixa); border-color: var(--faixa); color: var(--tinta); box-shadow: 0 0 0 6px rgba(143, 174, 15, .25); }
+.claro :focus-visible { outline-color: var(--verde-texto); }
+.claro.numero { border-top: 1px solid var(--linha); }
