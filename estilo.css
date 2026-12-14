@@ -333,3 +333,18 @@ h2 + .exemplo, h2 + .cartoes { margin-top: 20px; }
 .claro .passo.aceso .num { background: var(--faixa); border-color: var(--faixa); color: var(--tinta); box-shadow: 0 0 0 6px rgba(143, 174, 15, .25); }
 .claro :focus-visible { outline-color: var(--verde-texto); }
 .claro.numero { border-top: 1px solid var(--linha); }
+
+/* serviços: oficina (Pexels) no alto da seção, sumindo no asfalto antes dos cartões.
+   Se a foto não carregar, fica o asfalto de sempre. */
+#servicos { position: relative; isolation: isolate; }
+#servicos::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 640px; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(20, 22, 25, .70) 0%, rgba(20, 22, 25, .84) 50%, var(--asfalto) 100%),
+    url("https://images.pexels.com/photos/32152039/pexels-photo-32152039.jpeg?auto=compress&cs=tinysrgb&w=1920") center 40% / cover no-repeat;
+}
+@media (max-width: 900px) {
+  #servicos::before { height: 520px; background:
+    linear-gradient(180deg, rgba(20, 22, 25, .76) 0%, rgba(20, 22, 25, .88) 55%, var(--asfalto) 100%),
+    url("https://images.pexels.com/photos/32152039/pexels-photo-32152039.jpeg?auto=compress&cs=tinysrgb&w=1000") center / cover no-repeat; }
+}
