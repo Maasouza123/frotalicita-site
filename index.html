@@ -282,16 +282,18 @@
           if (zap.length === 10 || zap.length === 11) zap = '55' + zap;
           if (zap.length === 12 || zap.length === 13) fd.append('WHATSAPP', zap);
           var bt = f.querySelector('button'); bt.disabled = true; bt.textContent = 'Enviando...';
+          var semZap = false;
           function pronto() {
             f.reset(); bt.textContent = 'Cadastro feito';
-            aviso('Pronto! Seu teste grátis de 14 dias começou. O primeiro boletim chega no próximo dia útil, de manhã cedo. Se não aparecer, olhe a caixa de spam ou promoções.');
+            aviso('Pronto! Seu teste grátis de 14 dias começou. O primeiro boletim chega no próximo dia útil, de manhã cedo. Se não aparecer, olhe a caixa de spam ou promoções.' +
+                  (semZap ? ' Atenção: esse WhatsApp já está em outro cadastro, então este ficou sem ele.' : ''));
           }
           function enviar() { return fetch(f.action, { method: 'POST', body: fd }); }
           enviar()
             .then(function tratar(r) { return r.text().then(function (t) {
               var j = null; try { j = JSON.parse(t); } catch (x) {}
               if (r.ok && (!j || j.success !== false)) pronto();
-              else if (j && j.errors && j.errors.WHATSAPP && fd.has('WHATSAPP')) { fd.delete('WHATSAPP'); return enviar().then(tratar); }  // WhatsApp é opcional: número já usado em outro cadastro não pode barrar o teste
+              else if (j && j.errors && j.errors.WHATSAPP && fd.has('WHATSAPP')) { fd.delete('WHATSAPP'); semZap = true; return enviar().then(tratar); }  // WhatsApp é opcional: número já usado em outro cadastro não pode barrar o teste
               else {
                 bt.disabled = false; bt.textContent = 'Quero o teste grátis';
                 var campos = { EMAIL: 'E-mail', NOME: 'Nome', UF: 'Estado', CIDADE: 'Cidade', WHATSAPP: 'WhatsApp', OPT_IN: 'Aceite' }, motivos = [];
