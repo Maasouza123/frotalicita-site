@@ -292,7 +292,15 @@
               var j = null; try { j = JSON.parse(t); } catch (x) {}
               if (r.ok && (!j || j.success !== false)) pronto();
               else if (j && j.errors && j.errors.WHATSAPP && fd.has('WHATSAPP')) { fd.delete('WHATSAPP'); return enviar().then(tratar); }  // WhatsApp é opcional: número já usado em outro cadastro não pode barrar o teste
-              else { bt.disabled = false; bt.textContent = 'Quero o teste grátis'; aviso('Não deu certo: confira o e-mail e tente de novo. Se continuar, escreva para contato@msinteligencia.com.', true); }
+              else {
+                bt.disabled = false; bt.textContent = 'Quero o teste grátis';
+                var campos = { EMAIL: 'E-mail', NOME: 'Nome', UF: 'Estado', CIDADE: 'Cidade', WHATSAPP: 'WhatsApp', OPT_IN: 'Aceite' }, motivos = [];
+                if (j && j.errors) for (var k in j.errors) motivos.push((campos[k] ? campos[k] + ': ' : '') + j.errors[k]);
+                else if (j && j.message) motivos.push(j.message);
+                else if (!r.ok) motivos.push('o serviço de cadastro respondeu com erro ' + r.status + '. Tente de novo em alguns minutos.');
+                aviso('Não deu certo. ' + (motivos.length ? 'Motivo: ' + motivos.join(' · ') + ' ' : 'Confira os dados e tente de novo. ') +
+                      'Se continuar, escreva para contato@msinteligencia.com contando o que apareceu aqui.', true);
+              }
             }); })
             .catch(function () { fetch(f.action, { method: 'POST', body: fd, mode: 'no-cors' }).then(pronto, function () {
               bt.disabled = false; bt.textContent = 'Quero o teste grátis';
