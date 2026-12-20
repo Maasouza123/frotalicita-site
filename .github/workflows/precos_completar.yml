@@ -5,6 +5,9 @@ on:
       produto:
         description: "Produto (ex.: lubrificante)"
         default: lubrificante
+      minutos:
+        description: "Tempo máximo de leitura"
+        default: "80"
 permissions:
   contents: write
 concurrency:
@@ -20,7 +23,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Ler compras no PNCP
-        run: python -u ferramentas/precos_completar.py "${{ inputs.produto }}" 80
+        run: python -u ferramentas/precos_completar.py "${{ inputs.produto }}" ${{ inputs.minutos || 80 }}
+        env:
+          PNCP_DEBUG: "1"
       - name: Salvar
         if: always()
         run: |

@@ -31,14 +31,17 @@ def completar(produto, minutos=80):
                 return
     mais()
     k = 0
+    erros = []
     while futs and time.time() < fim:
         pronto, _ = cf.wait(list(futs), return_when=cf.FIRST_COMPLETED)
         for f in pronto:
             n = futs.pop(f)
             try:
                 feitos[n] = [enxuto(i) for i in f.result()]
-            except Exception:
-                pass  # fica para a próxima rodada
+            except Exception as e:
+                erros.append(n)  # fica para a próxima rodada
+                if len(erros) <= 3:
+                    print("falhou", n, repr(e), flush=True)
             k += 1
             if k % 25 == 0:
                 arq.write_text(json.dumps(feitos, ensure_ascii=False, separators=(",", ":")))

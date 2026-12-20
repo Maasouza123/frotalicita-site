@@ -5,7 +5,7 @@ Lê as compras ATUALIZADAS no período (homologações aparecem como atualizaç�
 fica com as de frota que já têm valor homologado e busca os vencedores de cada item.
 Grava data/vencedores.json agregado por CNPJ.
 """
-import json, sys, time, datetime as dt, urllib.request, concurrent.futures as cf
+import os, json, sys, time, datetime as dt, urllib.request, concurrent.futures as cf
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from filtrar import eh_frota
@@ -22,8 +22,11 @@ def _json(url, tentativas=4):
             with urllib.request.urlopen(url, timeout=120) as r:
                 b = r.read()
                 return json.loads(b) if b else None
-        except Exception:
+        except Exception as e:
+            ultimo = e
             time.sleep(5 * (a + 1))
+    if os.environ.get("PNCP_DEBUG"):
+        print("PNCP falhou:", url, repr(ultimo), flush=True)
     return None
 
 
