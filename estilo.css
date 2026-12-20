@@ -384,3 +384,7 @@ h2 + .exemplo, h2 + .cartoes { margin-top: 20px; }
 .previa .rodape-previa { font-size: 13.5px; color: var(--suave); margin: 0; }
 .previa .botao { align-self: flex-start; margin-top: auto; }
 @media (max-width: 900px) { .previas { grid-template-columns: minmax(0, 1fr); } .previa { padding: 22px; } .previa .troca { border-radius: 16px; } .previa .kpis b { font-size: 18px; white-space: nowrap; } }
+
+.plano .ja-testou { margin: 16px 0 0; text-align: center; font-size: 13px; color: #5B606A; }
+.plano .ja-testou + .assinar { margin-top: 6px; }
+.plano .assinar.outro { margin-top: 6px; font-weight: 400; font-size: 13px; text-decoration: underline; }
