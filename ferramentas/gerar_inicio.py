@@ -11,7 +11,7 @@ SAIDA = RAIZ / "inicio-dados.js"
 
 
 def _ler(nome):
-    s = (RAIZ / nome).read_text()
+    s = (RAIZ / "ferramentas" / "dados" / nome).read_text()
     return json.loads(s[s.index("=") + 1:].strip().rstrip(";"))
 
 

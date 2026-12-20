@@ -8,7 +8,7 @@ import json, statistics as st, datetime as dt, collections
 from pathlib import Path
 
 DADOS = Path(__file__).parent / "dados"
-SAIDA = Path(__file__).parent.parent / "painel-dados.js"
+SAIDA = Path(__file__).parent / "dados" / "painel-dados.js"  # completo: fica fora das páginas públicas
 TOP = {"pneu": 10, "bateria": 8, "lubrificante": 6}
 
 

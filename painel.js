@@ -1,4 +1,4 @@
-// Painel de exemplo: preços vencedores de pneus (dados em painel-dados.js)
+// Painel de exemplo: preços vencedores (amostra fixa em painel-amostra.js, gerada por ferramentas/gerar_amostras.py)
 (function () {
   const TODOS = window.PAINEL;
   if (!TODOS) return;
@@ -28,7 +28,7 @@
     D.medidas.forEach((m) => { const o = document.createElement("option"); o.value = m; o.textContent = m; fM.appendChild(o); });
     const t = TXT[prod];
     $("titulo").textContent = t.h1; $("lead").textContent = t.lead; $("rot-medida").textContent = t.rot;
-    $("sub-emp").textContent = `Quantidade de ${t.unid} registrada por empresa vencedora. O número à direita é o preço mediano dela.`;
+    if ($("sub-emp")) $("sub-emp").textContent = `Quantidade de ${t.unid} registrada por empresa vencedora. O número à direita é o preço mediano dela.`;
     document.querySelectorAll(".prod button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.p === prod));
   }
   document.querySelectorAll(".prod button").forEach((b) => b.addEventListener("click", () => {
@@ -41,9 +41,9 @@
     D.itens.forEach((i) => { if (i[0] === fM.value) ufs[i[2]] = (ufs[i[2]] || 0) + 1; });
     const atual = fU.value;
     fU.textContent = "";
-    const t = document.createElement("option"); t.value = ""; t.textContent = "Todos os estados"; fU.appendChild(t);
+    if (!TODOS.amostra) { const t = document.createElement("option"); t.value = ""; t.textContent = "Todos os estados"; fU.appendChild(t); }
     Object.keys(ufs).sort().forEach((u) => { const o = document.createElement("option"); o.value = u; o.textContent = `${u} (${ufs[u]})`; fU.appendChild(o); });
-    fU.value = ufs[atual] ? atual : "";
+    fU.value = ufs[atual] ? atual : (TODOS.amostra && ufs[TODOS.amostra] ? TODOS.amostra : "");
   }
 
   function sel() { return D.itens.filter((i) => i[0] === fM.value && (!fU.value || i[2] === fU.value)); }
@@ -121,7 +121,7 @@
   }
 
   function empresas(it) {
-    const svg = $("g-emp"); svg.textContent = "";
+    const svg = $("g-emp"); if (!svg) return; svg.textContent = "";
     const por = {};
     it.forEach((i) => { const k = i[8] || i[7]; const e = por[k] || (por[k] = { nome: i[7], q: 0, p: [], n: 0 }); e.q += i[4]; e.p.push(i[5]); e.n++; });
     const top = Object.values(por).map((e) => [e.nome, e]).sort((a, b) => b[1].q - a[1].q).slice(0, 8);
@@ -166,6 +166,6 @@
   fM.addEventListener("change", () => { preencherUF(); tudo(); });
   fU.addEventListener("change", tudo);
   let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(tudo, 150); });
-  $("atualizado").textContent = `Dados atualizados em ${data(TODOS.gerado)}, com itens dos 6 meses anteriores.`;
+  $("atualizado").textContent = TODOS.amostra ? `Amostra fixa com dados de ${data(TODOS.gerado)}, com itens dos 6 meses anteriores.` : `Dados atualizados em ${data(TODOS.gerado)}, com itens dos 6 meses anteriores.`;
   preencherMedidas(); preencherUF(); tudo();
 })();

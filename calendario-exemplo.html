@@ -15,6 +15,8 @@
   .painel-pg h2, .painel-pg h1 { max-width: none; }
   .painel-pg h1 { font-size: clamp(30px, 4vw, 46px); font-stretch: 115%; line-height: 1.05; margin: 0 0 10px; }
   .painel-pg .lead { color: #4a4f57; max-width: 720px; margin: 0 0 24px; }
+  .aviso-amostra { background: #fff7d1; border: 1.5px solid #e3c94a; border-radius: 14px; padding: 14px 18px; margin: 0 0 24px; max-width: 760px; font-size: 15.5px; color: #3a3f46; }
+  .aviso-amostra b { color: #1b1d21; }
   .selo { display: inline-block; font: 700 12px/1 var(--largo); letter-spacing: .08em; text-transform: uppercase; background: var(--tinta); color: var(--faixa); padding: 7px 11px; border-radius: 999px; margin-bottom: 16px; }
   .filtros { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 0 0 24px; }
   .filtros label { display: flex; flex-direction: column; gap: 6px; font: 600 13px/1 var(--largo); color: #4a4f57; }
@@ -93,9 +95,10 @@
 
 <main class="painel-pg">
   <div class="faixa">
-    <span class="selo">Exemplo com dados reais · Plano Completo</span>
+    <span class="selo">Amostra fixa · Paraná · Plano Completo</span>
     <h1>Calendário de oportunidades de frota</h1>
-    <p class="lead">Mês a mês, os órgãos que têm ata vencendo (e por isso tendem a abrir licitação nova) e os que já planejaram comprar em 2027. Escolha o estado e o ramo, depois toque num mês.</p>
+    <p class="lead">Mês a mês, os órgãos que têm ata vencendo (e por isso tendem a abrir licitação nova) e os que já planejaram comprar em 2027. Escolha o ramo e toque num mês.</p>
+    <p class="aviso-amostra"><b>Esta é uma amostra parada</b>, só do Paraná e sem o nome dos órgãos e das cidades. Os assinantes do Completo recebem toda semana, por e-mail, as atas que vão vencer nos estados que atendem, com órgão, cidade, data e link, e todo mês uma planilha Excel.</p>
 
     <div class="filtros">
       <label>Estado <select id="f-uf"></select></label>
@@ -137,7 +140,7 @@
       <ul class="avisos">
         <li>Os dados são públicos e vêm do PNCP. Só aparecem os órgãos que publicam ata e plano de contratações por lá, e muitos municípios ainda não publicam tudo.</li>
         <li>Ata vencendo não garante licitação nova: o órgão pode prorrogar, aderir à ata de outro órgão ou deixar de comprar. Use como aviso para se preparar, não como certeza.</li>
-        <li>As atas vêm das publicadas ou atualizadas no PNCP desde dezembro de 2025, e a página é atualizada toda semana. Como a ata costuma valer 1 ano, os meses mais distantes ainda têm poucas: elas aparecem conforme os órgãos assinam atas novas.</li>
+        <li>As atas vêm das publicadas ou atualizadas no PNCP desde dezembro de 2025. Esta página é uma amostra parada; o relatório dos assinantes é atualizado toda semana. Como a ata costuma valer 1 ano, os meses mais distantes ainda têm poucas: elas aparecem conforme os órgãos assinam atas novas.</li>
         <li>No plano de contratações, a data é a que o órgão deseja comprar. Muitos órgãos deixam a data padrão de 31 de dezembro, por isso dezembro aparece bem maior. O valor é uma estimativa do próprio órgão, feita no ano anterior.</li>
         <li>O ramo é deduzido do texto do objeto da ata e da classe do catálogo de materiais. Uma ata de "manutenção de frota com peças e pneus" aparece em pneus.</li>
         <li id="atualizado"></li>
@@ -151,7 +154,7 @@
   </div>
 </main>
 
-<script src="calendario-dados.js"></script>
+<script src="calendario-amostra.js"></script>
 <script src="calendario.js"></script>
 </body>
 </html>

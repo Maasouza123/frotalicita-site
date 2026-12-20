@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from filtrar import eh_frota
 
 ORIG = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "dados"
-SAIDA = Path(__file__).parent.parent / "calendario-dados.js"
+SAIDA = Path(__file__).parent / "dados" / "calendario-dados.js"  # completo: fica fora das páginas públicas
 FORA = re.compile(r"bra[cç]ais|extintor|refrigerad|rob[oó]tica|motosserra|ro[cç]adeira|combust[ií]ve|etanol|gasolina|"
                   r"loca[cç][aã]o de m[aá]quinas|elementos construtivos|detergente|usinagem|solda", re.I)
 

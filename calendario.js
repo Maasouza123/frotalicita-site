@@ -1,4 +1,4 @@
-// Calendário de oportunidades (dados em calendario-dados.js)
+// Calendário de oportunidades (amostra fixa em calendario-amostra.js, gerada por ferramentas/gerar_amostras.py)
 // atas: [ramo, uf, cidade, orgao, objeto, fim(AAAA-MM-DD), valor]
 // pca:  [ramo, uf, cidade, orgao, mes(AAAA-MM), valor, itens]
 (function () {
@@ -30,10 +30,11 @@
   const ufs = {};
   C.atas.forEach((a) => (ufs[a[1]] = (ufs[a[1]] || 0) + 1));
   C.pca.forEach((p) => (ufs[p[1]] = (ufs[p[1]] || 0) + 1));
-  const o0 = document.createElement("option"); o0.value = ""; o0.textContent = "Todos os estados"; fU.appendChild(o0);
+  if (!C.amostra) { const o0 = document.createElement("option"); o0.value = ""; o0.textContent = "Todos os estados"; fU.appendChild(o0); }
   Object.keys(ufs).sort().forEach((u) => { const o = document.createElement("option"); o.value = u; o.textContent = u; fU.appendChild(o); });
   const q = new URLSearchParams(location.search);
-  if (q.has("uf") && (ufs[q.get("uf")] || q.get("uf") === "")) uf = q.get("uf");
+  if (q.has("uf") && (ufs[q.get("uf")] || (q.get("uf") === "" && !C.amostra))) uf = q.get("uf");
+  if (C.amostra) uf = C.amostra;
   if (RAMO[q.get("ramo")]) ramo = q.get("ramo");
   fU.value = uf;
 
@@ -106,6 +107,6 @@
   $("m-pca").addEventListener("click", () => { todosP = true; detalhe(filtroA(), filtroP()); });
   fU.addEventListener("change", () => { uf = fU.value; mes = null; tudo(); });
   document.querySelectorAll(".prod button").forEach((b) => b.addEventListener("click", () => { ramo = b.dataset.r; mes = null; tudo(); }));
-  $("atualizado").textContent = `Gerado em ${dataBR(C.gerado)}.`;
+  $("atualizado").textContent = C.amostra ? `Amostra fixa gerada em ${dataBR(C.gerado)}.` : `Gerado em ${dataBR(C.gerado)}.`;
   tudo();
 })();

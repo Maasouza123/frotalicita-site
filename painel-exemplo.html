@@ -15,6 +15,8 @@
   .painel-pg h2, .painel-pg h1 { max-width: none; }
   .painel-pg h1 { font-size: clamp(30px, 4vw, 46px); font-stretch: 115%; line-height: 1.05; margin: 0 0 10px; }
   .painel-pg .lead { color: #4a4f57; max-width: 720px; margin: 0 0 24px; }
+  .aviso-amostra { background: #fff7d1; border: 1.5px solid #e3c94a; border-radius: 14px; padding: 14px 18px; margin: 0 0 24px; max-width: 760px; font-size: 15.5px; color: #3a3f46; }
+  .aviso-amostra b { color: #1b1d21; }
   .selo { display: inline-block; font: 700 12px/1 var(--largo); letter-spacing: .08em; text-transform: uppercase; background: var(--tinta); color: var(--faixa); padding: 7px 11px; border-radius: 999px; margin-bottom: 16px; }
   .filtros { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 0 0 24px; }
   .filtros label { display: flex; flex-direction: column; gap: 6px; font: 600 13px/1 var(--largo); color: #4a4f57; }
@@ -79,9 +81,10 @@
 
 <main class="painel-pg">
   <div class="faixa">
-    <span class="selo">Exemplo com dados reais · Plano Pro</span>
+    <span class="selo">Amostra fixa · Paraná · Plano Pro</span>
     <h1 id="titulo">Quanto pagaram pelo pneu da sua medida</h1>
     <p class="lead" id="lead">Cada ponto é um item de pneu novo homologado em licitação pública nos últimos 6 meses. Escolha a medida e o estado.</p>
+    <p class="aviso-amostra" id="aviso-amostra"><b>Esta é uma amostra parada</b>, só do Paraná e sem o nome das empresas. Os assinantes do Pro recebem todo mês, por e-mail, o relatório atualizado do próprio estado, com o nome de quem venceu e uma planilha Excel para filtrar.</p>
 
     <div class="filtros">
       <div class="prod" role="group" aria-label="Produto"><button type="button" data-p="pneu" aria-pressed="true">Pneus</button><button type="button" data-p="bateria" aria-pressed="false">Baterias</button><button type="button" data-p="lubrificante" aria-pressed="false">Óleo de motor</button></div>
@@ -111,9 +114,8 @@
     <div class="duas">
       <div class="cartao" id="c-emp">
         <h2>Quem mais vendeu esta medida</h2>
-        <p class="sub" id="sub-emp">Quantidade de pneus registrada por empresa vencedora. O número à direita é o preço mediano dela.</p>
-        <svg id="g-emp" role="img" aria-label="Barras com as empresas que mais venderam a medida" width="100%"></svg>
-        <div class="pn-dica" id="dica-emp" role="status"></div>
+        <p class="sub">No relatório do Pro: o ranking das empresas que mais venceram no seu estado, com a quantidade e o preço mediano de cada uma. Se a sua empresa venceu algum item, ela aparece marcada.</p>
+        <p class="sub"><a href="./#teste">Teste 14 dias grátis e receba uma amostra do seu estado.</a></p>
       </div>
       <div class="cartao">
         <h2>Últimos resultados</h2>
@@ -140,13 +142,13 @@
     </div>
 
     <div class="cta">
-      <p><b>No plano Pro</b> você recebe todo mês os preços vencedores e os concorrentes do seu estado, além das licitações de frota todo dia útil.</p>
+      <p><b>No plano Pro</b> você recebe todo mês os preços vencedores e os concorrentes do seu estado, com planilha Excel, além das licitações de frota todo dia útil.</p>
       <a class="botao" href="./#teste">Testar 14 dias grátis</a>
     </div>
   </div>
 </main>
 
-<script src="painel-dados.js"></script>
+<script src="painel-amostra.js"></script>
 <script src="painel.js"></script>
 </body>
 </html>
