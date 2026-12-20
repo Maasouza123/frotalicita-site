@@ -61,3 +61,5 @@ def gerar():
 
 if __name__ == "__main__":
     gerar()
+    import gerar_inicio
+    gerar_inicio.gerar()

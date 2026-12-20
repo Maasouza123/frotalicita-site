@@ -53,3 +53,5 @@ if __name__ == "__main__":
     completar(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 80)
     import gerar_painel
     gerar_painel.gerar()
+    import gerar_inicio
+    gerar_inicio.gerar()

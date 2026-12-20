@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
-<link rel="stylesheet" href="estilo.css?v=4">
+<link rel="stylesheet" href="estilo.css?v=5">
 </head>
 <body>
 
@@ -20,6 +20,7 @@
       <a href="#boletim">O boletim</a>
       <a href="#como">Como funciona</a>
       <a href="#servicos">Relatórios</a>
+      <a href="#paineis">Dados</a>
       <a href="#precos">Preços</a>
       <a href="#perguntas">Dúvidas</a>
     </nav>
@@ -153,8 +154,50 @@
         <p class="dado">Em São Paulo, <b>162 órgãos</b> já preveem comprar pneus em 2027, somando R$ 63 milhões. É planejamento, não licitação aberta.</p>
       </article>
     </div>
-    <p class="ver-painel"><a class="botao" href="painel-exemplo.html">Ver o painel de preços de pneus e baterias</a> <a class="botao" href="calendario-exemplo.html">Ver o calendário de oportunidades</a></p>
+    <p class="ver-painel"><a class="botao fantasma" href="#paineis">Ver os dados de hoje ↓</a></p>
     <p class="fonte">O PNCP mostra só quem venceu, não quem participou e perdeu. E nem todo órgão publica tudo por lá. Os relatórios dizem isso em cada página.</p>
+  </div>
+</section>
+
+<section id="paineis" class="claro">
+  <div class="faixa">
+    <h2>Os números, aqui mesmo</h2>
+    <p class="suave sub-servicos">Prévia com dados reais do PNCP, atualizada todo dia útil. Assinantes do Pro e do Completo recebem por e-mail o relatório do próprio estado, com as tabelas completas.</p>
+    <div class="previas">
+      <article class="previa" id="previa-precos" aria-labelledby="pp-titulo">
+        <div class="cab"><span class="etq">Preços vencedores</span><span class="no-plano">últimos 6 meses</span></div>
+        <h3 id="pp-titulo">Quanto os órgãos pagaram</h3>
+        <div class="controles">
+          <div class="troca" role="group" aria-label="Produto" id="pp-prod"></div>
+          <label class="medida"><span>Medida</span><select id="pp-medida"></select></label>
+        </div>
+        <div class="kpis">
+          <div><small>Preço mediano que venceu</small><b id="pp-venc">–</b></div>
+          <div><small>Estimado pelos órgãos</small><b id="pp-est">–</b></div>
+          <div><small>Abaixo do estimado</small><b id="pp-desc">–</b></div>
+        </div>
+        <p class="sub-grafico" id="pp-sub">Preço mediano por estado</p>
+        <div class="barras" id="pp-barras" role="list"></div>
+        <p class="rodape-previa" id="pp-n"></p>
+        <a class="botao" id="pp-link" href="painel-exemplo.html">Abrir o painel completo</a>
+      </article>
+      <article class="previa" id="previa-cal" aria-labelledby="pc-titulo">
+        <div class="cab"><span class="etq">Atas vencendo</span><span class="no-plano">próximos 6 meses</span></div>
+        <h3 id="pc-titulo">Quando os órgãos vão comprar de novo</h3>
+        <div class="controles">
+          <div class="troca" role="group" aria-label="Ramo" id="pc-ramo"></div>
+        </div>
+        <div class="kpis">
+          <div><small>Atas terminando</small><b id="pc-n">–</b></div>
+          <div><small>Valor dessas atas</small><b id="pc-v">–</b></div>
+        </div>
+        <p class="sub-grafico">Atas de registro de preço de frota que terminam em cada mês, no Brasil</p>
+        <div class="colunas" id="pc-colunas" role="list"></div>
+        <p class="rodape-previa">A primeira coluna, mais clara, conta só do dia de hoje até o fim do mês. Quando a ata termina, o órgão costuma abrir uma licitação nova. No Completo, a lista vem com órgão, objeto e data.</p>
+        <a class="botao" href="calendario-exemplo.html">Abrir o calendário</a>
+      </article>
+    </div>
+    <p class="fonte">Preço é o unitário homologado do vencedor; valores fora de 0,5 a 2,5 vezes a mediana foram retirados (costumam ser erro de cadastro). Estados com menos de 3 itens não aparecem no gráfico.</p>
   </div>
 </section>
 
@@ -267,6 +310,8 @@
   </div>
 </footer>
 
+<script src="inicio-dados.js"></script>
+<script src="inicio.js"></script>
 <script src="mapa.js"></script>
 <script src="app.js"></script>
 <script src="animacoes.js"></script>

@@ -80,3 +80,5 @@ if __name__ == "__main__":
     atualizar(int(sys.argv[1]) if len(sys.argv) > 1 else 2)
     import gerar_painel
     gerar_painel.gerar()
+    import gerar_inicio
+    gerar_inicio.gerar()
