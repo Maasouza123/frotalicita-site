@@ -25,7 +25,7 @@
     if (m.endsWith("-12") && m > ini) break;
   }
 
-  let uf = "PR", ramo = "", mes = null, todosA = false, todosP = false;
+  let uf = C.inicial !== undefined ? C.inicial : "PR", ramo = "", mes = null, todosA = false, todosP = false;
   const fU = $("f-uf");
   const ufs = {};
   C.atas.forEach((a) => (ufs[a[1]] = (ufs[a[1]] || 0) + 1));
