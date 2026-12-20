@@ -34,7 +34,7 @@
     const suf = litro ? " /litro" : "";
     $("pp-venc").textContent = brl(m.venc) + suf;
     $("pp-est").textContent = m.est ? brl(m.est) + suf : "–";
-    $("pp-desc").textContent = m.est ? Math.round((1 - m.venc / m.est) * 100) + "%" : "–";
+    $("pp-desc").textContent = m.desc != null ? Math.round(m.desc * 100) + "%" : "–";
     $("pp-sub").textContent = `Preço mediano que venceu, por estado (${m.m})`;
     $("pp-n").textContent = `${m.n.toLocaleString("pt-BR")} itens homologados em ${m.cid} cidades.`;
     $("pp-link").href = "painel-exemplo.html#" + prod;

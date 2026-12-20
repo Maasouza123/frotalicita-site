@@ -28,7 +28,9 @@ def precos():
             for i in it:
                 por[i[2]].append(i[5])
             ufs = sorted(((u, round(st.median(v), 2), len(v)) for u, v in por.items() if len(v) >= 3), key=lambda x: -x[2])[:8]
+            desc = [1 - i[5] / i[6] for i in it if i[6]]  # mesma conta do painel: mediana do desconto de cada item
             medidas.append({"m": m, "venc": round(st.median(i[5] for i in it), 2), "est": round(st.median(est), 2) if est else None,
+                            "desc": round(st.median(desc), 3) if desc else None,
                             "n": len(it), "cid": len({(i[3], i[2]) for i in it}), "ufs": sorted(ufs, key=lambda x: x[1])})
         if medidas:
             out[prod] = medidas
