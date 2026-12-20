@@ -2,13 +2,17 @@
 (function () {
   const TODOS = window.PAINEL;
   if (!TODOS) return;
-  let prod = location.hash === "#bateria" ? "bateria" : "pneu";
+  document.querySelectorAll(".prod button").forEach((b) => { const d = TODOS.produtos[b.dataset.p]; if (!d || !d.itens.length) b.hidden = true; });
+  const pedido = location.hash.slice(1);
+  let prod = TODOS.produtos[pedido] && TODOS.produtos[pedido].itens.length ? pedido : "pneu";
   let D = TODOS.produtos[prod];
   const TXT = {
     pneu: { h1: "Quanto pagaram pelo pneu da sua medida", rot: "Medida", unid: "pneus",
             lead: "Cada ponto é um item de pneu novo homologado em licitação pública nos últimos 6 meses. Escolha a medida e o estado." },
     bateria: { h1: "Quanto pagaram pela bateria da sua amperagem", rot: "Amperagem", unid: "baterias",
-               lead: "Cada ponto é um item de bateria automotiva homologado em licitação pública nos últimos 6 meses. Escolha a amperagem e o estado." } };
+               lead: "Cada ponto é um item de bateria automotiva homologado em licitação pública nos últimos 6 meses. Escolha a amperagem e o estado." },
+    lubrificante: { h1: "Quanto pagaram pelo litro do óleo de motor", rot: "Viscosidade", unid: "litros",
+               lead: "Cada ponto é um item de óleo de motor homologado em licitação pública nos últimos 6 meses, com o preço convertido para o litro (balde de 20 litros, galão e frasco). Escolha a viscosidade e o estado." } };
   const NS = "http://www.w3.org/2000/svg";
   const $ = (id) => document.getElementById(id);
   const brl = (v) => "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });

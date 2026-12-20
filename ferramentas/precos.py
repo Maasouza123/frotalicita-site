@@ -44,7 +44,33 @@ def amperagem(desc):
     return f"{int(m.group(1))}Ah" if m and 30 <= int(m.group(1)) <= 250 else None
 
 
-PRODUTO = {"pneu": (r"pneu", NAO_PNEU_NOVO, medida), "bateria": (r"bateria", NAO_BATERIA, amperagem)}
+# óleo de motor multigrau: 15W40, 5W-30, 20W50. O preço vira R$ por litro.
+VISCOSIDADE = re.compile(r"\b(0|5|10|15|20|25)\s*w\s*-?\s*(20|30|40|50|60)\b", re.I)
+VOLUME = re.compile(r"(\d{1,3}(?:[.,]\d{1,3})?)\s*(?:l|lts?|litros?)\b", re.I)
+NAO_OLEO = re.compile(r"servi[cç]o|troca\s+de|m[aã]o\s+de\s+obra|graxa|filtro|fluido|freio|aditivo|arla|"
+                      r"arrefec|hidr[aá]ulic|transmiss|c[aâ]mbio|diferencial|atf|2\s*t\b|dois\s+tempos|motosserra", re.I)
+
+
+def viscosidade(desc):
+    m = VISCOSIDADE.search(desc or "")
+    return f"{m.group(1)}W{m.group(2)}" if m else None
+
+
+def litros(desc, unidade):
+    """Litros por unidade comprada. None quando não dá para saber (o item fica de fora)."""
+    u = (unidade or "").strip().lower()
+    if u in ("l", "lt", "lts", "litro", "litros") or u.startswith("litro"):
+        return 1.0
+    m = VOLUME.search(desc or "")
+    if m:
+        v = float(m.group(1).replace(",", "."))
+        return v if 0.5 <= v <= 210 else None
+    return None
+
+
+PRODUTO = {"pneu": (r"pneu", NAO_PNEU_NOVO, medida), "bateria": (r"bateria", NAO_BATERIA, amperagem),
+           "lubrificante": (r"[oó]leo|lubrific", NAO_OLEO, viscosidade)}
+POR_LITRO = {"lubrificante"}
 
 
 def compras_de(palavra):
@@ -80,12 +106,17 @@ def itens_da_compra(ncp, objeto, produto="pneu"):
         med = spec(d)
         if not med:
             continue
+        lt = litros(d, i.get("unidadeMedida")) if produto in POR_LITRO else 1.0
+        if not lt:
+            continue
         for r in _json(f"{base}/itens/{i['numeroItem']}/resultados") or []:
             vu = r.get("valorUnitarioHomologado")
             if not vu:
                 continue
-            out.append({"medida": med, "desc": d[:160], "qtd": r.get("quantidadeHomologada") or i.get("quantidade"),
-                        "unit": vu, "estimado": i.get("valorUnitarioEstimado"), "data": r.get("dataResultado"),
+            q = r.get("quantidadeHomologada") or i.get("quantidade")
+            est = i.get("valorUnitarioEstimado")
+            out.append({"medida": med, "desc": d[:160], "qtd": q * lt if q else q,
+                        "unit": vu / lt, "estimado": est / lt if est else est, "data": r.get("dataResultado"),
                         "fornecedor": r.get("nomeRazaoSocialFornecedor"), "cnpj": r.get("niFornecedor"),
                         "cidade": cid, "uf": uf, "ncp": ncp})
     return out

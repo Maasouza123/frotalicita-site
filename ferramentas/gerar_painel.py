@@ -9,7 +9,7 @@ from pathlib import Path
 
 DADOS = Path(__file__).parent / "dados"
 SAIDA = Path(__file__).parent.parent / "painel-dados.js"
-TOP = {"pneu": 10, "bateria": 8}
+TOP = {"pneu": 10, "bateria": 8, "lubrificante": 6}
 
 
 def _titulo(nome):
@@ -20,6 +20,8 @@ def _titulo(nome):
 
 def produto(nome):
     arq = DADOS / f"precos_{nome}.json"
+    if not arq.exists():
+        return {"medidas": [], "itens": []}
     itens = [i for v in json.loads(arq.read_text()).values() for i in v]
     corte = (dt.date.today() - dt.timedelta(days=183)).isoformat()
     itens = [i for i in itens if (i.get("data") or "")[:10] >= corte and i.get("unit") and i.get("uf") and i.get("medida")]
