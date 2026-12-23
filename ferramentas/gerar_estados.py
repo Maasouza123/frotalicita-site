@@ -35,8 +35,8 @@ def cabeca(titulo, desc, prefixo=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titulo)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
-<link rel="stylesheet" href="{prefixo}estilo.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="{prefixo}estilo.css?v=8">
 </head>
 <body>
 <header class="topo"><div class="faixa">

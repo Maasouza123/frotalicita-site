@@ -48,23 +48,12 @@
     trilho.style.setProperty("--dur", Math.max(40, lista.length * 4.5) + "s");
   }
 
-  // 3. surgir ao rolar
-  var grupos = [".ramos li", "section h2", ".boletim .lado > p", ".passo", ".madrugada", ".grande", ".servico", ".plano",
-                ".cadastro", "#perguntas details", ".ver-painel"];
-  grupos.forEach(function (sel) {
-    document.querySelectorAll(sel).forEach(function (el, i) {
-      if (el.closest(".hero")) return;
-      el.classList.add("revela");
-      el.style.setProperty("--atraso", (i % 4) * 0.09 + "s");
-      quandoVisivel(el, function () { el.classList.add("visto"); }, 0.12);
-    });
-  });
-
   // 4. boletim chegando: notificação, depois o e-mail
   var notif = document.getElementById("notif"), email = document.getElementById("email");
+  // (o e-mail fica visível desde o início; ao aparecer na tela, só as pílulas "chegam")
   quandoVisivel(email, function () {
     if (notif) notif.classList.add("chegou");
-    setTimeout(function () { email.classList.add("chegou"); }, calmo ? 0 : 250);
+    email.classList.add("chegou");
   }, 0.2);
 
   // 5. madrugada: o relógio anda de 04:07 a 06:58 e acende os passos
@@ -99,17 +88,4 @@
   }
   if (hora && prog) quandoVisivel(document.querySelector(".madrugada"), rodaMadrugada, 0.4);
 
-  // 6. números dos relatórios: contam ao aparecer
-  document.querySelectorAll(".servico .dado b").forEach(function (b) {
-    var m = b.textContent.match(/^(.*?)([\d.]+(?:,\d+)?)(.*)$/);
-    if (!m) return;
-    var dec = (m[2].split(",")[1] || "").length, alvo = parseFloat(m[2].replace(/\./g, "").replace(",", "."));
-    var fmt = function (v) {
-      var s = v.toFixed(dec).split("."), int = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-      return m[1] + int + (dec ? "," + s[1] : "") + m[3];
-    };
-    b.style.fontVariantNumeric = "tabular-nums";
-    b.textContent = fmt(0);
-    quandoVisivel(b, function () { contar(b, alvo, 1400, fmt); }, 0.6);
-  });
 })();

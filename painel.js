@@ -85,15 +85,15 @@
     }
     const pts = it.map((i, k) => ({ i, x: X(ts[k]), y: Y(i[5]) }));
     pts.forEach((p) => { p.c = el("circle", { class: "pn-ponto", cx: p.x, cy: p.y, r: 4.5 }, svg); });
-    const linha = (v, cor, tracejado, rot, acima) => {
+    const linha = (v, cls, rot, acima) => {
       if (!v) return;
-      el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: cor, "stroke-width": 2, "stroke-dasharray": tracejado ? "6 5" : "" }, svg);
+      el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: cls }, svg);
       const t = txt(svg, W - m.r - 4, Y(v) + (acima ? -7 : 16), rot + " " + brl0(v), { class: "rotulo", "text-anchor": "end" });
-      const bb = t.getBBox(); const f = el("rect", { x: bb.x - 4, y: bb.y - 1, width: bb.width + 8, height: bb.height + 2, fill: "#fff", opacity: .85, rx: 4 }); svg.insertBefore(f, t);
+      const bb = t.getBBox(); const f = el("rect", { x: bb.x - 4, y: bb.y - 1, width: bb.width + 8, height: bb.height + 2, class: "rotulo-fundo", rx: 4 }); svg.insertBefore(f, t);
     };
     const juntas = med.me && med.mv && Math.abs(Y(med.me) - Y(med.mv)) < 26;
-    linha(med.mv, "#257de0", false, "Vencedor", !juntas || Y(med.mv) < Y(med.me));
-    linha(med.me, "#f47230", true, "Estimado", !(juntas && Y(med.mv) < Y(med.me)));
+    linha(med.mv, "lin-venc", "Vencedor", !juntas || Y(med.mv) < Y(med.me));
+    linha(med.me, "lin-est", "Estimado", !(juntas && Y(med.mv) < Y(med.me)));
     // dica: ponto mais próximo do ponteiro
     const dica = $("dica-tempo"); let ativo = null;
     const mostrar = (ev) => {
@@ -135,7 +135,7 @@
       txt(svg, 0, y + 14, nm, { class: "rotulo" });
       const w = Math.max(4, e.q / qmax * (W - dir - 10));
       const b = el("rect", { class: "barra", x: 0, y: y + 21, width: w, height: 14, rx: 4 }, svg);
-      txt(svg, w + 6, y + 32, Math.round(e.q).toLocaleString("pt-BR") + " un.", { class: "eixo", fill: "#3a3f46", "font-size": 12 });
+      txt(svg, w + 6, y + 32, Math.round(e.q).toLocaleString("pt-BR") + " un.", { class: "eixo" });
       txt(svg, W, y + 32, brl0(mediana(e.p)), { class: "rotulo", "text-anchor": "end" });
       const hit = el("rect", { x: 0, y, width: W, height: linhaH, fill: "transparent", tabindex: 0 }, svg);
       const on = () => {
@@ -162,7 +162,28 @@
     });
   }
 
-  function tudo() { const it = sel(); const med = kpis(it); tempo(it, med); empresas(it); tabela(it); }
+  // faixas de preço: em quais valores os itens venceram (barras horizontais)
+  function faixas(it) {
+    const box = $("g-faixas"); if (!box) return; box.textContent = "";
+    const v = it.map((i) => i[5]).sort((a, b) => a - b);
+    if (v.length < 3) { $("faixas-nota").textContent = "Poucos itens nesta seleção para mostrar faixas."; return; }
+    const lo = v[0], hi = v[v.length - 1], bruto = (hi - lo) / 6 || 1;
+    const passo = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000].find((p) => p >= bruto) || 2000;
+    const ini = Math.floor(lo / passo) * passo, cont = [];
+    for (let x = ini; x <= hi; x += passo) cont.push([x, v.filter((p) => p >= x && p < x + passo).length]);
+    const max = Math.max(...cont.map((c) => c[1])), md = mediana(v);
+    cont.forEach(([x, n]) => {
+      const l = document.createElement("div"); l.className = "lin" + (md >= x && md < x + passo ? " sel" : ""); l.setAttribute("role", "listitem");
+      const a = document.createElement("span"); a.textContent = brl0(x).replace("R$ ", "");
+      const tr = document.createElement("span"); tr.className = "tr"; const i = document.createElement("i"); i.style.width = (n / max) * 100 + "%"; tr.appendChild(i);
+      const c = document.createElement("span"); c.className = "v"; c.textContent = n + (n === 1 ? " item" : " itens");
+      l.append(a, tr, c); box.appendChild(l);
+    });
+    box.parentElement.querySelectorAll(".ufs-bar .lin").forEach((l) => (l.style.gridTemplateColumns = "64px minmax(0,1fr) auto"));
+    $("faixas-nota").textContent = `Faixas de ${brl0(passo)}, a partir do valor à esquerda. Em amarelo, a faixa da mediana (${brl(md)}).`;
+  }
+
+  function tudo() { const it = sel(); const med = kpis(it); tempo(it, med); faixas(it); empresas(it); tabela(it); }
   fM.addEventListener("change", () => { preencherUF(); tudo(); });
   fU.addEventListener("change", tudo);
   let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(tudo, 150); });
