@@ -245,7 +245,6 @@ section h2 + p { margin-top: 16px; }
 .plano { border-top: 3px solid var(--y); padding-top: 16px; display: flex; flex-direction: column; }
 .plano h3 { font-size: 22px; }
 .plano.destaque { position: relative; background: #1d2329; padding: 16px 20px 22px; border-radius: 0 0 6px 6px; }
-.plano.destaque h3::after { content: "mais escolhido"; margin-left: 10px; font: 800 12px/1 var(--largo); background: var(--y); color: var(--preto); padding: 4px 8px; border-radius: 99px; vertical-align: 4px; letter-spacing: 0; }
 .plano .preco { font-size: clamp(36px, 3.8vw, 46px); font-weight: 800; margin: 10px 0 4px; line-height: 1.05; color: var(--y); letter-spacing: -.03em; white-space: nowrap; }
 .plano .preco span { font-size: 16px; font-weight: 500; color: #b0bac3; letter-spacing: 0; }
 .plano ul { padding-left: 18px; color: #d3d9de; margin: 14px 0 24px; flex: 1; font-size: 15.5px; }
