@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#ffd84a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="estilo.css?v=9">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..900&display=swap">
+<link rel="stylesheet" href="estilo.css?v=11">
 </head>
-<body>
+<body class="inicio">
 
 <header class="topo">
   <div class="faixa">
@@ -19,9 +19,8 @@
     <nav class="menu" aria-label="Seções">
       <a href="#boletim">O boletim</a>
       <a href="#como">Como funciona</a>
-      <a href="#servicos">Relatórios</a>
-      <a href="#paineis">Dados</a>
-      <a href="#precos">Preços</a>
+      <a href="#paineis">Preços pagos</a>
+      <a href="#precos">Planos</a>
       <a href="#perguntas">Dúvidas</a>
     </nav>
     <a class="botao pequeno" href="#teste">Testar grátis</a>
@@ -29,61 +28,54 @@
 </header>
 
 <main>
-<section class="hero principal">
+<section class="frase">
   <div class="faixa">
-    <div>
-      <h1>As licitações de frota do seu estado, no seu <span class="nw">e-mail.</span>
-        <span class="linha-fina">Peças, pneus, lubrificantes, baterias e manutenção. Todo dia útil, antes das 7h, com o edital já resumido.</span></h1>
-      <div class="acoes">
-        <a class="botao" href="#teste">Começar o teste grátis</a>
-        <a class="botao fantasma" href="#boletim">Ver um boletim</a>
-      </div>
-      <div class="contador">
-        <span class="num-vivo"><span class="vivo" aria-hidden="true"></span><b id="total">129</b></span>
-        <span id="total-txt">licitações de frota abertas nesta semana no Brasil, segundo o PNCP</span>
-      </div>
-    </div>
-
-    <div class="radar">
-      <svg class="mapa" id="mapa" role="img" aria-label="Mapa do Brasil com as licitações de frota abertas nesta semana. Toque em um estado para ver os números."></svg>
-      <div class="painel-uf" id="painel" hidden aria-live="polite"></div>
-      <div class="feed" id="feed" aria-hidden="true"></div>
-      <p class="dica">Toque em um estado para ver os números dele.</p>
+    <h1>Licitações de frota do seu estado no seu <span class="nw">e-mail</span>, já resumidas, todo dia útil antes das 7h.</h1>
+    <form class="monta" id="monta" aria-label="Ver licitações abertas para o que você vende">
+      <span class="campo"><select id="s-ramo" aria-label="O que você vende">
+        <option value="Pneus">Vendo pneus</option>
+        <option value="Peças">Vendo peças</option>
+        <option value="Lubrificantes">Vendo óleo e graxa</option>
+        <option value="Baterias">Vendo baterias</option>
+        <option value="Manutenção">Faço manutenção</option>
+      </select></span>
+      <span class="meio">e quero vender para o governo</span>
+      <span class="campo"><select id="s-uf" aria-label="Em qual estado"><option value="">em todo o Brasil</option></select></span>
+    </form>
+    <div class="resposta">
+      <p id="resposta" role="status">Carregando as licitações abertas…</p>
+      <a class="botao" href="#teste" data-leva-uf>Receber no meu e-mail</a>
+      <span class="miudo">14 dias grátis, sem cartão</span>
     </div>
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true">
-  <span class="ticker-rot"><i></i><span class="longo">Abertas agora no PNCP</span><span class="curto">Ao vivo</span></span>
-  <div class="ticker-janela"><div class="ticker-trilho" id="ticker"></div></div>
-</div>
-
-<div class="ramos">
+<section class="quadro" aria-label="Licitações abertas">
   <div class="faixa">
-    <ul>
-      <li><span class="bola k0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span>Peças<span>carros, caminhões, ônibus e máquinas</span></li>
-      <li><span class="bola ky"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/></svg></span>Pneus<span>novos, câmaras e recapagem</span></li>
-      <li><span class="bola k4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11.5a6 6 0 0 1-12 0C6 10 12 3 12 3z"/></svg></span>Lubrificantes<span>óleos, graxas e filtros</span></li>
-      <li><span class="bola k2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM6.5 8V5.5h3V8M14.5 8V5.5h3V8M6.5 14h4M15.5 12v4M13.5 14h4"/></svg></span>Baterias<span>automotivas e pesadas</span></li>
-      <li><span class="bola k1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.2 5.2L3.5 17.5l3 3 6-6a4 4 0 0 0 5.2-5.2l-2.5 2.5-2.6-.6-.6-2.6z"/></svg></span>Manutenção<span>mecânica, elétrica e funilaria</span></li>
-    </ul>
+    <div>
+      <ol class="lista-lic" id="lista"></ol>
+      <p class="mais-lic" id="mais"></p>
+      <noscript><p>Veja as <a href="estados/">licitações abertas por estado</a>.</p></noscript>
+    </div>
+    <figure class="mapa-caixa">
+      <svg class="mapa" id="mapa" role="group" aria-label="Mapa do Brasil: escolha um estado"></svg>
+      <figcaption id="mapa-leg"></figcaption>
+    </figure>
   </div>
-</div>
+</section>
 
 <section class="boletim" id="boletim">
   <div class="faixa">
     <div class="lado">
-      <h2>Um e-mail por dia, só com o que interessa</h2>
-      <p>Cada licitação chega com o que decide se vale participar: valor, prazo, quem pode concorrer e o que pode dar errado. Você não precisa abrir o edital de 200 páginas para saber se é para você.</p>
-      <p>Os resumos são feitos por inteligência artificial e trazem sempre o link do edital original, que é o documento que vale.</p>
+      <h2>O edital é longo. O <span class="nw">e-mail</span> tem o que decide.</h2>
+      <p>Valor, prazo, quem pode concorrer e o que pode dar errado. Em um minuto você sabe se vale a pena abrir o edital.</p>
+      <p>Quem resume é uma inteligência artificial. O link do edital original vai junto, porque é ele que vale.</p>
       <div class="plano-troca" role="group" aria-label="Ver o boletim do plano">
         <button type="button" data-plano="essencial" aria-pressed="false">Básico</button>
         <button type="button" data-plano="pro" aria-pressed="true">Pro</button>
       </div>
       <p class="suave" id="plano-nota">No Pro, cada licitação também traz a lista de documentos exigidos.</p>
     </div>
-
-    <div class="notif" id="notif" aria-hidden="true"><span class="ico">f.</span><div><b>FrotaLicita</b><span>Novo boletim: licitações de frota do seu estado</span></div><small>6h02</small></div>
     <article class="email" id="email" aria-label="Exemplo de boletim">
       <div class="cab"><strong>frotalicita.</strong><span>Paraná, sexta-feira, 18/12/2026</span></div>
       <div class="corpo">
@@ -101,71 +93,27 @@
   </div>
 </section>
 
-<section id="como" class="claro">
+<section id="como">
   <div class="faixa">
-    <h2>Enquanto você dorme</h2>
-    <div class="passos">
-      <div class="passo"><span class="num">1</span><h3>Coletamos</h3><p>Todas as compras publicadas no PNCP no dia anterior, nos 27 estados.</p></div>
-      <div class="passo"><span class="num">2</span><h3>Filtramos</h3><p>Ficam só as de frota que ainda aceitam propostas.</p></div>
-      <div class="passo"><span class="num">3</span><h3>Resumimos</h3><p>A IA lê o edital inteiro e separa o que importa para decidir.</p></div>
-      <div class="passo"><span class="num">4</span><h3>Você recebe</h3><p>Antes das 7h, com os estados do seu plano.</p></div>
-    </div>
-    <div class="madrugada" aria-hidden="true">
-      <div class="relogio"><span id="hora">04:07</span><small id="hora-txt">o robô começa a coletar</small></div>
-      <div class="barra-prog"><i id="prog"></i></div>
-    </div>
-  </div>
-</section>
-
-<section class="claro numero">
-  <div class="faixa">
-    <p class="grande">Entre setembro e dezembro de 2026, <b>5.953 empresas</b> venceram licitações de frota publicadas no PNCP. Mais da metade são micro e pequenas empresas.</p>
+    <h2>O trabalho acontece enquanto você dorme</h2>
+    <ol class="estrada">
+      <li><h3>Coletamos</h3><p>Todas as compras publicadas no PNCP no dia anterior, nos 27 estados.</p></li>
+      <li><h3>Filtramos</h3><p>Ficam só as de frota que ainda aceitam propostas.</p></li>
+      <li><h3>Resumimos</h3><p>A IA lê o edital e separa o que importa para decidir.</p></li>
+      <li><h3>Você recebe</h3><p>Antes das 7h, com os estados do seu plano.</p></li>
+    </ol>
+    <p class="grande">De setembro a dezembro de 2026, <b>5.953 empresas</b> venceram licitações de frota. Mais da metade são micro e pequenas.</p>
     <p class="fonte">Contagem própria a partir dos resultados homologados no PNCP, de 1º de setembro a 10 de dezembro de 2026.</p>
   </div>
 </section>
 
-<section id="servicos">
+<section id="paineis">
   <div class="faixa">
-    <h2>Além do aviso: o que ajuda a ganhar</h2>
-    <p class="suave sub-servicos">Relatórios feitos com os resultados que os próprios órgãos publicam no PNCP. Preços e concorrentes vêm no Pro; atas e compras do ano que vem, no Completo. No teste grátis você recebe uma amostra do seu estado.</p>
-    <div class="servicos">
-      <article class="servico">
-        <div class="cab"><span class="bola k0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-5 3 3 6-7M16 6h4v4"/></svg></span><span class="etq">Preços vencedores</span><span class="no-plano">Pro e Completo</span></div>
-        <h3>Quanto ganhou o pneu da sua medida</h3>
-        <p>Menor, mediano e maior preço homologado por medida de pneu e por amperagem de bateria, comparados ao preço que o órgão estimou.</p>
-        <p class="dado">Levantamento de dezembro de 2026: <b>R$ 1.424,99</b> foi o preço mediano que venceu para o pneu 275/80 R22.5 nos 6 meses anteriores, contra R$ 2.373,20 estimados pelos órgãos. 286 itens.</p>
-      </article>
-      <article class="servico">
-        <div class="cab"><span class="bola k1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v3M8 21h8M9 17h6v4H9z"/></svg></span><span class="etq">Concorrentes da região</span><span class="no-plano">Pro e Completo</span></div>
-        <h3>Quem está levando as licitações do seu estado</h3>
-        <p>Ranking das empresas que mais venceram no seu ramo e estado: valor, cidades onde ganharam, porte e desconto médio sobre o estimado.</p>
-        <p class="dado">No Paraná, <b>5 empresas</b> ficaram com 61% do valor em pneus nos últimos 6 meses. Em São Paulo, 65%.</p>
-      </article>
-      <article class="servico">
-        <div class="cab"><span class="bola k3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2.5v5M16 2.5v5M8 15l3 3 5-5"/></svg></span><span class="etq">Atas vencendo</span><span class="no-plano">Completo</span></div>
-        <h3>A próxima licitação, meses antes</h3>
-        <p>Lista das atas de registro de preço de frota que terminam nos próximos meses. Quando a ata vence, o órgão costuma comprar de novo.</p>
-        <p class="dado">No Paraná, <b>cerca de 140 compras</b> de frota têm ata terminando nos próximos 4 meses. Vem com a data, o órgão e o objeto.</p>
-      </article>
-      <article class="servico">
-        <div class="cab"><span class="bola k4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l4 4v15H6zM14 2.5V7h4M9 12h6M9 16h6"/></svg></span><span class="etq">Compras de 2027</span><span class="no-plano">Completo</span></div>
-        <h3>O que os órgãos planejam comprar no ano que vem</h3>
-        <p>Os planos anuais de compras publicados no PNCP: quem vai comprar pneus, baterias, lubrificantes e peças, quanto prevê gastar e em que mês.</p>
-        <p class="dado">Em São Paulo, <b>162 órgãos</b> já preveem comprar pneus em 2027, somando R$ 63 milhões. É planejamento, não licitação aberta.</p>
-      </article>
-    </div>
-    <p class="ver-painel"><a class="botao fantasma" href="#paineis">Ver os dados de hoje ↓</a></p>
-    <p class="fonte">O PNCP mostra só quem venceu, não quem participou e perdeu. E nem todo órgão publica tudo por lá. Os relatórios dizem isso em cada página.</p>
-  </div>
-</section>
-
-<section id="paineis" class="claro">
-  <div class="faixa">
-    <h2>Os números, aqui mesmo</h2>
-    <p class="suave sub-servicos">Prévia com dados reais do PNCP, atualizada todo dia útil. Assinantes do Pro e do Completo recebem por e-mail o relatório do próprio estado, com as tabelas completas.</p>
+    <h2>Saiba quanto pagaram antes de dar o seu preço</h2>
+    <p class="suave sub-servicos">Dados reais do PNCP. Quem assina recebe por e-mail o relatório do próprio estado, com as tabelas completas. No teste grátis vai uma amostra.</p>
     <div class="previas">
       <article class="previa" id="previa-precos" aria-labelledby="pp-titulo">
-        <div class="cab"><span class="bola k0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-5 3 3 6-7M16 6h4v4"/></svg></span><span class="etq">Preços vencedores</span><span class="no-plano">últimos 6 meses</span></div>
+        <div class="cab"><span class="etq">Preços vencedores</span><span class="no-plano">Pro e Completo</span></div>
         <h3 id="pp-titulo">Quanto os órgãos pagaram</h3>
         <div class="controles">
           <div class="troca" role="group" aria-label="Produto" id="pp-prod"></div>
@@ -182,7 +130,7 @@
         <a class="botao" id="pp-link" href="painel-exemplo.html">Abrir o painel completo</a>
       </article>
       <article class="previa" id="previa-cal" aria-labelledby="pc-titulo">
-        <div class="cab"><span class="bola k3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2.5v5M16 2.5v5M8 15l3 3 5-5"/></svg></span><span class="etq">Atas vencendo</span><span class="no-plano">próximos 6 meses</span></div>
+        <div class="cab"><span class="etq">Atas vencendo</span><span class="no-plano">Completo</span></div>
         <h3 id="pc-titulo">Quando os órgãos vão comprar de novo</h3>
         <div class="controles">
           <div class="troca" role="group" aria-label="Ramo" id="pc-ramo"></div>
@@ -197,13 +145,17 @@
         <a class="botao" href="calendario-exemplo.html">Abrir o calendário</a>
       </article>
     </div>
-    <p class="fonte">Preço é o unitário homologado do vencedor; valores fora de 0,5 a 2,5 vezes a mediana foram retirados (costumam ser erro de cadastro). Estados com menos de 3 itens não aparecem no gráfico.</p>
+    <div class="fatos">
+      <div><h3>Quem está ganhando no seu estado</h3><p>No Paraná, <b>5 empresas</b> ficaram com 61% do valor em pneus em 6 meses. O relatório traz nome, cidades e desconto de cada uma.</p><span class="no-plano">Pro e Completo</span></div>
+      <div><h3>O que vão comprar em 2027</h3><p>Em São Paulo, <b>162 órgãos</b> já preveem comprar pneus, somando R$ 63 milhões. É planejamento, não licitação aberta.</p><span class="no-plano">Completo</span></div>
+    </div>
+    <p class="fonte">Preço é o unitário homologado do vencedor; valores fora de 0,5 a 2,5 vezes a mediana foram retirados (costumam ser erro de cadastro). Estados com menos de 3 itens não aparecem no gráfico. O PNCP mostra só quem venceu, e nem todo órgão publica tudo por lá.</p>
   </div>
 </section>
 
 <section id="precos">
   <div class="faixa">
-    <h2>Preços</h2>
+    <h2>Planos</h2>
     <div class="planos">
       <div class="plano">
         <h3>Básico</h3>
@@ -249,7 +201,7 @@
     <div class="cadastro">
       <div>
         <h2>Comece seu teste grátis</h2>
-        <p>Preencha ao lado e pronto: não precisa confirmar nada. Na manhã do dia útil seguinte chegam o e-mail de boas-vindas e o primeiro boletim.</p>
+        <p>Preencha e pronto: não precisa confirmar nada. Na manhã do dia útil seguinte chegam o e-mail de boas-vindas e o primeiro boletim.</p>
         <p>Não pedimos cartão. Se não gostar, é só não assinar.</p>
       </div>
       <!-- FORMULARIO: será ligado à lista da Brevo (inscrição com confirmação por e-mail). -->
@@ -314,14 +266,16 @@
   </div>
 </section>
 
-<section id="perguntas" class="claro">
-  <div class="faixa" style="max-width:880px">
+<section id="perguntas">
+  <div class="faixa">
     <h2>Dúvidas</h2>
+    <div>
     <details><summary>De onde vêm as licitações?</summary><p>Do Portal Nacional de Contratações Públicas (PNCP), onde os órgãos públicos de todo o país publicam suas compras, como manda a Lei 14.133/2021.</p></details>
     <details><summary>Quem escreve os resumos?</summary><p>Uma inteligência artificial lê o edital completo e resume os pontos principais. Ela pode errar, por isso todo resumo traz o link do edital original, que é o documento que vale.</p></details>
     <details><summary>Vocês participam da licitação por mim?</summary><p>Não. O FrotaLicita avisa e resume. A proposta, os documentos e a participação são da sua empresa.</p></details>
-    <details><summary>O mapa da página é de verdade?</summary><p>Sim. São as licitações de frota publicadas no PNCP na última semana que ainda aceitam propostas, marcadas na cidade do órgão comprador.</p></details>
+    <details><summary>As licitações desta página são de verdade?</summary><p>Sim. São compras de frota publicadas no PNCP nos últimos dias úteis que ainda aceitam propostas. A lista é atualizada nos dias úteis e, quando o prazo passa, a licitação sai sozinha.</p></details>
     <details><summary>Como cancelo?</summary><p>Responda qualquer e-mail nosso com a palavra CANCELAR ou escreva para contato@msinteligencia.com. Sem multa e sem fidelidade; o mês já pago continua até o fim. O link "parar de receber e-mails", no fim dos boletins, só interrompe os e-mails: ele não cancela a assinatura.</p></details>
+    </div>
   </div>
 </section>
 </main>
@@ -337,8 +291,7 @@
 
 <script src="inicio-dados.js?v=2"></script>
 <script src="inicio.js?v=2"></script>
-<script src="mapa.js"></script>
-<script src="app.js"></script>
-<script src="animacoes.js?v=2"></script>
+<script src="mapa.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

@@ -45,7 +45,7 @@ def bloco(uf, lista, agora):
 
 
 def main():
-    agora = dt.datetime.now()
+    agora = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(hours=3)  # horário de Brasília
     ab = json.loads((RAIZ / "ferramentas" / "dados" / "abertas.json").read_text())["abertas"].values()
     por = {}
     for x in ab:

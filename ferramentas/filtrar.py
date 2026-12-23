@@ -22,7 +22,7 @@ NEG = re.compile(r"""
 
 # fora do ramo, a não ser que o texto fale claramente de veículo (compras mistas com pneus continuam)
 NEG2 = re.compile(r"laborat|cozinha|lavanderia|refrigera[cd]|copiadora|eletrodomest|odonto|nobreak|no-break|\bups\b|estacionari"
-                  r"|mobiliario|uniforme|vestuario|grupo\s+gerador|gerador(es)?\s+de\s+energia|combustiveis\s+\(")
+                  r"|vacina|sapatos|longarina|mobiliario|uniforme|vestuario|grupo\s+gerador|gerador(es)?\s+de\s+energia|combustiveis\s+\(")
 FORTE = re.compile(r"pneu|veicul|automotiv|frota|caminh|onibus|motocicl|trator|ambulanc|maquinas?\s+pesad|camaras?\s+de\s+ar")
 
 

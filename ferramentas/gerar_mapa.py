@@ -87,37 +87,48 @@ def nome_cidade(c):
     return t
 
 
+def objeto_limpo(s, n=150):
+    """Texto do objeto para mostrar: sem o nome da plataforma, sem TUDO MAIÚSCULO e sem o começo burocrático."""
+    t = re.sub(r"^\s*\[[^\]]*\]\s*-?\s*", "", s or "")
+    t = " ".join(t.split())
+    letras = [c for c in t if c.isalpha()]
+    maiusculas = sum(c.isupper() for c in letras) / max(1, len(letras))
+    if .25 < maiusculas <= .6:  # trechos gritados no meio do texto
+        t = re.sub(r"\b[A-ZÀ-Ú]{3,}(?: [A-ZÀ-Ú]+)+\b", lambda m: m.group(0).lower(), t)
+    elif maiusculas > .6:
+        t = t.lower()
+        t = re.sub(r"\b(me|epp|mei|srp|sus|smo|pr|sp|mg|rs|sc|rj|ba|go)\b(?=[\s/,.)]|$)",
+                   lambda m: m.group(1).upper() if m.group(1) in ("epp", "mei", "srp", "sus") else m.group(1), t)
+    t = re.sub(r"^(o objeto d[aeo] presente licita[cç][aã]o [eé] o?\s*|(o |a )?(presente )?licita[cç][aã]o tem por objeto [oa]?\s*)", "", t, flags=re.I)
+    t = t.strip(" .,-") or "Objeto não informado"
+    t = t[0].upper() + t[1:]
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(" ,.;-") + "…"
+
+
 def gerar(abertas):
+    sys.path.insert(0, str(Path(__file__).parent))
+    from filtrar import eh_frota  # o mesmo filtro das páginas de estado, para os números baterem
     estados = json.loads((DADOS / "estados_svg.json").read_text())
     empresas = json.loads((DADOS / "empresas_uf.json").read_text())
-    coords = {}
-    for r in csv.DictReader(open(DADOS / "municipios.csv", encoding="utf-8")):
-        coords[(norm(r["nome"]), COD_UF[r["codigo_uf"]])] = (float(r["longitude"]), float(r["latitude"]))
     agora = (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(hours=3)).isoformat()  # horário de Brasília
-    pings, por_uf = [], {}
+    lista, por_uf = [], {}
     for a in abertas.values():
         uf, cid = a.get("uf"), a.get("municipio_nome") or ""
-        if not uf or (a.get("data_fim_vigencia") or "") < agora:
+        if not uf or (a.get("data_fim_vigencia") or "") < agora or not eh_frota(a.get("description")):
             continue
         por_uf[uf] = por_uf.get(uf, 0) + 1
-        c = coords.get((norm(cid), uf))
-        if not c:
-            continue
         t = norm(a.get("description"))
         ramo = next((n for n, rx in RAMOS if re.search(rx, t)), "Frota")
-        x, y = xy(*c)
-        fim = a.get("data_fim_vigencia") or ""
-        pings.append({"x": round(x, 1), "y": round(y, 1), "uf": uf, "cid": nome_cidade(cid),
-                      "ramo": ramo, "valor": a.get("valor_global") or 0,
-                      "prazo": f"{fim[8:10]}/{fim[5:7]}" if len(fim) >= 10 else ""})
-    pings.sort(key=lambda p: -p["valor"])
-    if not pings:
+        lista.append({"uf": uf, "cid": nome_cidade(cid), "ramo": ramo, "obj": objeto_limpo(a.get("description")),
+                      "valor": round(a.get("valor_global") or 0), "fim": a["data_fim_vigencia"][:16]})
+    lista.sort(key=lambda p: p["fim"])
+    if not lista:
         raise SystemExit("nenhuma licitação aberta encontrada: mapa.js mantido como estava")
-    dados = {"w": W, "h": H, "estados": estados, "pings": pings[:160],
+    dados = {"w": W, "h": H, "estados": estados, "lista": lista,
              "abertas": por_uf, "empresas": empresas, "total_abertas": sum(por_uf.values()),
              "atualizado": (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(hours=3)).strftime("%d/%m/%Y")}
     (RAIZ / "mapa.js").write_text("window.MAPA=" + json.dumps(dados, ensure_ascii=False, separators=(",", ":")) + ";\n")
-    print("mapa.js:", len(pings), "pontos,", dados["total_abertas"], "abertas")
+    print("mapa.js:", len(lista), "na lista,", dados["total_abertas"], "abertas")
 
 
 CACHE = DADOS / "abertas.json"

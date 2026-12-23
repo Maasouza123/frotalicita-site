@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#ffd84a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="estilo.css?v=8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..900&display=swap">
+<link rel="stylesheet" href="estilo.css?v=11">
 </head>
 <body>
 
@@ -114,7 +114,7 @@
 </footer>
 
 <script>{const f=document.getElementById('folhas'),M=['jan','fev','mar','abr','mai','jun'],w=118,g=26;
-f.innerHTML=M.map((m,k)=>{const x=150+k*(w+g),y=26+(k%2)*8,sel=k===2;return `<g transform="translate(${x} ${y})"><rect x="6" y="8" width="${w}" height="104" fill="#000" opacity=".18"/><rect width="${w}" height="104" fill="${sel?'#101418':'#fff'}"/><rect width="${w}" height="26" fill="${sel?'#c8371e':'#101418'}"/><circle cx="30" cy="0" r="6" fill="#5b6772"/><circle cx="${w-30}" cy="0" r="6" fill="#5b6772"/><text x="${w/2}" y="74" text-anchor="middle" font-family="Manrope,Arial" font-weight="800" font-size="30" fill="${sel?'#ffd84a':'#101418'}">${m}</text></g>`}).join('')}</script>
+f.innerHTML=M.map((m,k)=>{const x=150+k*(w+g),y=26+(k%2)*8,sel=k===2;return `<g transform="translate(${x} ${y})"><rect x="6" y="8" width="${w}" height="104" fill="#000" opacity=".18"/><rect width="${w}" height="104" fill="${sel?'#101418':'#fff'}"/><rect width="${w}" height="26" fill="${sel?'#c8371e':'#101418'}"/><circle cx="30" cy="0" r="6" fill="#5b6772"/><circle cx="${w-30}" cy="0" r="6" fill="#5b6772"/><text x="${w/2}" y="74" text-anchor="middle" font-family="Overpass,Arial" font-weight="800" font-size="30" fill="${sel?'#ffd84a':'#101418'}">${m}</text></g>`}).join('')}</script>
 <script src="calendario-amostra.js"></script>
 <script src="calendario.js"></script>
 </body>
