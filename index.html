@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..900&display=swap">
-<link rel="stylesheet" href="estilo.css?v=11">
+<link rel="stylesheet" href="estilo.css?v=12">
 </head>
 <body class="inicio">
 
@@ -18,9 +18,9 @@
     <a class="marca" href="./">frotalicita<span class="ponto">.</span></a>
     <nav class="menu" aria-label="Seções">
       <a href="#boletim">O boletim</a>
+      <a href="#precos" class="sempre">Planos</a>
       <a href="#como">Como funciona</a>
       <a href="#paineis">Preços pagos</a>
-      <a href="#precos">Planos</a>
       <a href="#perguntas">Dúvidas</a>
     </nav>
     <a class="botao pequeno" href="#teste">Testar grátis</a>
@@ -45,7 +45,7 @@
     <div class="resposta">
       <p id="resposta" role="status">Carregando as licitações abertas…</p>
       <a class="botao" href="#teste" data-leva-uf>Receber no meu e-mail</a>
-      <span class="miudo">14 dias grátis, sem cartão</span>
+      <span class="miudo">14 dias grátis, sem cartão. Depois, <a href="#precos">planos de R$ 39,90 a R$ 149,90 por mês</a>.</span>
     </div>
   </div>
 </section>
@@ -90,6 +90,49 @@
       <div class="acoes-email"><a>Adicionar o prazo à agenda</a><span class="so-pro"> · <a>Acompanhar esta licitação</a></span></div>
       <div class="rodape">Trecho de um boletim real, de 18/12/2026. Resumo feito por inteligência artificial. Confira o edital original no PNCP antes de participar.</div>
     </article>
+  </div>
+</section>
+
+<section id="precos">
+  <div class="faixa">
+    <h2>Planos</h2>
+    <div class="planos">
+      <div class="plano">
+        <h3>Básico</h3>
+        <p class="preco">R$ 39,90<span> por mês</span></p>
+        <ul><li>1 estado</li><li>Todas as licitações de frota do estado</li><li>Resumo de cada edital feito por IA</li><li>Selo nas licitações exclusivas para ME/EPP</li><li>Distância até a sua cidade</li><li>Prazo direto na sua agenda</li></ul>
+        <a class="botao fantasma" href="#teste">Testar o Básico</a>
+        <p class="ja-testou">Já testou? Assinar o Básico:</p>
+        <a class="assinar" data-plano="basico" href="https://www.asaas.com/000/c/88fsy83xnan9p5dl" rel="noopener">Com Pix →</a>
+        <a class="assinar outro" data-plano="basico" href="https://www.asaas.com/000/c/c7jsnh251envoa6e" rel="noopener">Com boleto ou cartão →</a>
+      </div>
+      <div class="plano destaque">
+        <h3>Pro</h3>
+        <p class="preco">R$ 89,90<span> por mês</span></p>
+        <ul><li>Até 3 estados</li><li>Tudo do Básico</li><li>Lista dos documentos exigidos para participar</li><li>Acompanhamento das licitações que você marcar: retificação, nova data e resultado</li><li>Preços vencedores, todo mês</li><li>Concorrentes da região, todo mês</li></ul>
+        <a class="botao" href="#teste">Testar o Pro</a>
+        <p class="ja-testou">Já testou? Assinar o Pro:</p>
+        <a class="assinar" data-plano="pro" href="https://www.asaas.com/000/c/v97u89wgr6nre8hw" rel="noopener">Com Pix →</a>
+        <a class="assinar outro" data-plano="pro" href="https://www.asaas.com/000/c/cpwdmms3ujy5stcc" rel="noopener">Com boleto ou cartão →</a>
+      </div>
+      <div class="plano">
+        <h3>Completo</h3>
+        <p class="preco">R$ 149,90<span> por mês</span></p>
+        <ul><li>Todos os estados</li><li>Tudo do Pro</li><li>Atas vencendo, toda semana</li><li>Compras planejadas para o ano que vem</li><li>Pedido de preço de uma medida específica</li><li>Aviso por WhatsApp (em breve)</li></ul>
+        <a class="botao fantasma" href="#teste">Testar o Completo</a>
+        <p class="ja-testou">Já testou? Assinar o Completo:</p>
+        <a class="assinar" data-plano="completo" href="https://www.asaas.com/000/c/cf1h57oj42x59ul8" rel="noopener">Com Pix →</a>
+        <a class="assinar outro" data-plano="completo" href="https://www.asaas.com/000/c/r2kcntd0oajgeuf4" rel="noopener">Com boleto ou cartão →</a>
+      </div>
+    </div>
+    <p class="fonte">Os três começam com 14 dias grátis, sem cartão. Depois, Pix, boleto ou cartão, com nota fiscal. Sem fidelidade.</p>
+    <p class="fonte"><b>Pix Automático:</b> você autoriza uma vez no app do seu banco e a mensalidade é paga sozinha, sem boleto todo mês. Use o mesmo e-mail do teste na hora de pagar: assim o plano é ativado sozinho.</p>
+    <ul class="confianca">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg><span><b>Conexão segura</b> (HTTPS): o que você digita aqui vai criptografado.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5zm-1 13.4l5.7-5.7-1.4-1.4L11 12.6 8.7 10.3l-1.4 1.4z"/></svg><span><b>Pagamento pelo Asaas.</b> Nós não vemos nem guardamos dados do seu cartão ou da sua conta.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm8 1.5V8h4.5zM8 12v2h8v-2zm0 4v2h8v-2z"/></svg><span><b>Empresa registrada</b>, CNPJ 48.280.115/0001-03, com nota fiscal em todo pagamento.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5zm-1 13.4l5.7-5.7-1.4-1.4L11 12.6 8.7 10.3l-1.4 1.4z"/></svg><span><b>Seus dados protegidos pela LGPD.</b> <a href="privacidade.html">Veja a política de privacidade</a>.</span></li>
+    </ul>
   </div>
 </section>
 
@@ -150,49 +193,6 @@
       <div><h3>O que vão comprar em 2027</h3><p>Em São Paulo, <b>162 órgãos</b> já preveem comprar pneus, somando R$ 63 milhões. É planejamento, não licitação aberta.</p><span class="no-plano">Completo</span></div>
     </div>
     <p class="fonte">Preço é o unitário homologado do vencedor; valores fora de 0,5 a 2,5 vezes a mediana foram retirados (costumam ser erro de cadastro). Estados com menos de 3 itens não aparecem no gráfico. O PNCP mostra só quem venceu, e nem todo órgão publica tudo por lá.</p>
-  </div>
-</section>
-
-<section id="precos">
-  <div class="faixa">
-    <h2>Planos</h2>
-    <div class="planos">
-      <div class="plano">
-        <h3>Básico</h3>
-        <p class="preco">R$ 39,90<span> por mês</span></p>
-        <ul><li>1 estado</li><li>Todas as licitações de frota do estado</li><li>Resumo de cada edital feito por IA</li><li>Selo nas licitações exclusivas para ME/EPP</li><li>Distância até a sua cidade</li><li>Prazo direto na sua agenda</li></ul>
-        <a class="botao fantasma" href="#teste">Testar o Básico</a>
-        <p class="ja-testou">Já testou? Assinar o Básico:</p>
-        <a class="assinar" data-plano="basico" href="https://www.asaas.com/000/c/88fsy83xnan9p5dl" rel="noopener">Com Pix →</a>
-        <a class="assinar outro" data-plano="basico" href="https://www.asaas.com/000/c/c7jsnh251envoa6e" rel="noopener">Com boleto ou cartão →</a>
-      </div>
-      <div class="plano destaque">
-        <h3>Pro</h3>
-        <p class="preco">R$ 89,90<span> por mês</span></p>
-        <ul><li>Até 3 estados</li><li>Tudo do Básico</li><li>Lista dos documentos exigidos para participar</li><li>Acompanhamento das licitações que você marcar: retificação, nova data e resultado</li><li>Preços vencedores, todo mês</li><li>Concorrentes da região, todo mês</li></ul>
-        <a class="botao" href="#teste">Testar o Pro</a>
-        <p class="ja-testou">Já testou? Assinar o Pro:</p>
-        <a class="assinar" data-plano="pro" href="https://www.asaas.com/000/c/v97u89wgr6nre8hw" rel="noopener">Com Pix →</a>
-        <a class="assinar outro" data-plano="pro" href="https://www.asaas.com/000/c/cpwdmms3ujy5stcc" rel="noopener">Com boleto ou cartão →</a>
-      </div>
-      <div class="plano">
-        <h3>Completo</h3>
-        <p class="preco">R$ 149,90<span> por mês</span></p>
-        <ul><li>Todos os estados</li><li>Tudo do Pro</li><li>Atas vencendo, toda semana</li><li>Compras planejadas para o ano que vem</li><li>Pedido de preço de uma medida específica</li><li>Aviso por WhatsApp (em breve)</li></ul>
-        <a class="botao fantasma" href="#teste">Testar o Completo</a>
-        <p class="ja-testou">Já testou? Assinar o Completo:</p>
-        <a class="assinar" data-plano="completo" href="https://www.asaas.com/000/c/cf1h57oj42x59ul8" rel="noopener">Com Pix →</a>
-        <a class="assinar outro" data-plano="completo" href="https://www.asaas.com/000/c/r2kcntd0oajgeuf4" rel="noopener">Com boleto ou cartão →</a>
-      </div>
-    </div>
-    <p class="fonte">Os três começam com 14 dias grátis, sem cartão. Depois, Pix, boleto ou cartão, com nota fiscal. Sem fidelidade.</p>
-    <p class="fonte"><b>Pix Automático:</b> você autoriza uma vez no app do seu banco e a mensalidade é paga sozinha, sem boleto todo mês. Use o mesmo e-mail do teste na hora de pagar: assim o plano é ativado sozinho.</p>
-    <ul class="confianca">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg><span><b>Conexão segura</b> (HTTPS): o que você digita aqui vai criptografado.</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5zm-1 13.4l5.7-5.7-1.4-1.4L11 12.6 8.7 10.3l-1.4 1.4z"/></svg><span><b>Pagamento pelo Asaas.</b> Nós não vemos nem guardamos dados do seu cartão ou da sua conta.</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm8 1.5V8h4.5zM8 12v2h8v-2zm0 4v2h8v-2z"/></svg><span><b>Empresa registrada</b>, CNPJ 48.280.115/0001-03, com nota fiscal em todo pagamento.</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5zm-1 13.4l5.7-5.7-1.4-1.4L11 12.6 8.7 10.3l-1.4 1.4z"/></svg><span><b>Seus dados protegidos pela LGPD.</b> <a href="privacidade.html">Veja a política de privacidade</a>.</span></li>
-    </ul>
   </div>
 </section>
 

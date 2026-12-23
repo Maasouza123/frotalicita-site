@@ -398,6 +398,9 @@ table.tab { width: 100%; border-collapse: collapse; font-size: 14px; font-varian
 /* ===== telas menores ===== */
 @media (max-width: 900px) {
   .menu { display: none; }
+  .inicio .menu { display: flex; }
+  .inicio .menu a:not(.sempre) { display: none; }
+  .inicio .menu a.sempre { opacity: 1; font-size: 16px; padding: 12px 0; text-decoration: underline; text-underline-offset: 4px; }
   .topo .faixa { justify-content: space-between; }
   .boletim .faixa, .cadastro, .capa-painel .tit, .duas, .quadro .faixa, .previas, .fatos, .numeros, .planos, .inicio #perguntas .faixa { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .passos, .kpi4, .confianca { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 20px; }
