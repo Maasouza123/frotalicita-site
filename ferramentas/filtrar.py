@@ -26,12 +26,12 @@ NEG2 = re.compile(r"laborat|cozinha|lavanderia|refrigera[cd]|copiadora|eletrodom
 FORTE = re.compile(r"pneu|veicul|automotiv|frota|caminh|onibus|motocicl|trator|ambulanc|maquinas?\s+pesad|camaras?\s+de\s+ar")
 
 # peça, componente ou conserto ligado a um veículo ou máquina: "peças mecânicas e elétricas para veículos", "pastilhas de freio para a frota"
-VEICULO = (r"(veicul|automotiv|automove|\bfrota|caminh|onibus|motocicl|\bmotos?\b|trator|ambulanc|viatura|motoniveladora|patrol|escavadeira"
+VEICULO = (r"(veicul|automotiv|automove|\bfrota|caminh|onibus|motocicl|\bmotos?\b(?!\s*-?\s*(gerador|bomba))|trator|ambulanc|viatura|motoniveladora|patrol|escavadeira"
            r"|carregadeira|rolo\s+compactador|maquinas?\s+(pesad|agricol|rodoviari)|maquinario)")
 AMPLO = re.compile(r"\b(pecas?|componentes|manutencao|conserto|reparos?|revisao|reforma|freios?|pastilhas?\s+de\s+freio|lonas?\s+de\s+freio|embreage(m|ns)"
                    r"|amortecedor(es)?|suspensao|radiador(es)?|para-?\s?brisas?|escapamentos?|alternador(es)?|motor(es)?\s+de\s+partida|filtros?"
                    r"|molas?|rolamentos?|correias?|parachoques?|retrovisor(es)?|baterias?|laminas?|mangueiras?\s+hidraulicas?)\b[^.;]{0,90}?" + VEICULO)
-FORA = re.compile(r"\b(locacao|aluguel|fretamento|transporte\s+de|motorista|operador|rocadeira|motosserra|esgotamento|iluminacao\s+publica|lavagem|brinquedo|outsourcing|combustive(l|is)\b(?!.*\bfiltro)"
+FORA = re.compile(r"\b(locacao|aluguel|fretamento|transporte\s+de|motorista|operador|rocadeira|motosserra|esgotamento|iluminacao\s+publica|paviment|embarcac|nautic|lavagem|brinquedo|outsourcing|combustive(l|is)\b(?!.*\bfiltro)"
                   r"|(manutencao|reforma|recuperacao)\s+(d[aeo]s?\s+)?(\w+\s+){0,2}(estrada|vias?\b|predi|escola|praca))")
 
 

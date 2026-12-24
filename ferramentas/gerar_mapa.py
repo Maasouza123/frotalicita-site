@@ -153,9 +153,9 @@ def gerar(abertas):
 CACHE = DADOS / "abertas.json"
 
 
-def atualizar(max_dias=2):
+def atualizar(max_dias=3):
     """Mantém um arquivo com as licitações de frota abertas e busca só os dias que ainda faltam
-    (no máximo 2 por execução: no GitHub cada dia leva vários minutos). Tira as que passaram do prazo."""
+    (no máximo 3 por execução: no GitHub cada dia leva vários minutos). Tira as que passaram do prazo."""
     sys.path.insert(0, str(Path(__file__).parent))
     from publicadas import publicadas, normalizar
     from filtrar import eh_frota
@@ -177,7 +177,9 @@ def atualizar(max_dias=2):
             if eh_frota(r.get("objetoCompra")):
                 it = normalizar(r)
                 cache["abertas"][it["numero_controle_pncp"]] = it
-        cache["dias"].append(ds); feitos += 1
+        feitos += 1
+        if n >= 2:  # o de ontem é lido de novo amanhã: o PNCP às vezes libera as publicações com horas de atraso
+            cache["dias"].append(ds)
         print(dia, len(cache["abertas"]), flush=True)
     limite = (hoje - dt.timedelta(days=10)).strftime("%Y%m%d")
     cache["dias"] = sorted(d for d in cache["dias"] if d >= limite)
