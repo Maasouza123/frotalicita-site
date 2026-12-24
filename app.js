@@ -65,6 +65,7 @@
   var mapa = $("mapa"), agora0 = new Date(), abertas = M.lista.filter(function (l) { return fim(l) > agora0; });
   function svg(tag, attrs) { var e = document.createElementNS(svgNS, tag); Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); }); return e; }
   mapa.setAttribute("viewBox", "0 0 " + M.w + " " + M.h);
+  var chao = mapa.appendChild(svg("g", { "class": "estados" }));
   Object.keys(M.estados).forEach(function (uf, i) {
     var p = svg("path", { d: M.estados[uf].d, "class": "uf", role: "button", tabindex: "0" });
     p.style.setProperty("--i", i);
@@ -75,7 +76,7 @@
     }
     p.addEventListener("click", escolhe);
     p.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); escolhe(); } });
-    mapa.appendChild(p); paths[uf] = p;
+    chao.appendChild(p); paths[uf] = p;
   });
   var noMapa = abertas.filter(function (l) { return l.x != null; });
   noMapa.forEach(function (l, i) {
@@ -83,7 +84,7 @@
     l.ponto.style.setProperty("--i", i);
     mapa.appendChild(l.ponto);
   });
-  $("mapa-leg").textContent = "licitações de frota abertas agora. Cada ponto é uma delas: toque no seu estado. Fonte: PNCP, " + M.atualizado + ".";
+  $("mapa-leg").textContent = "licitações de frota abertas agora. Cada ponto é uma delas, e o verde é mais forte onde há mais. Toque no seu estado. Fonte: PNCP, " + M.atualizado + ".";
   $("total").textContent = num(abertas.length);
 
   // uma licitação de cada vez chama a atenção no mapa e aparece no aviso
@@ -145,10 +146,11 @@
     function geral(l) { return !tem(l, ramo) && (R.base || []).some(function (b) { return tem(l, b); }); }
     var doRamo = abertas.filter(function (l) { return fim(l) > agora && (tem(l, ramo) || geral(l)); });
     var itens = doRamo.filter(function (l) { return !uf || l.uf === uf; }), exatas = itens.filter(function (l) { return tem(l, ramo); });
-    var porUf = {};
-    doRamo.forEach(function (l) { porUf[l.uf] = (porUf[l.uf] || 0) + 1; });
+    var porUf = {}, max = 1;
+    doRamo.forEach(function (l) { porUf[l.uf] = (porUf[l.uf] || 0) + 1; max = Math.max(max, porUf[l.uf]); });
     Object.keys(paths).forEach(function (u) {
       var n = porUf[u] || 0, txt = M.estados[u].nome + ": " + n + plural(n, " licitação aberta", " licitações abertas");
+      paths[u].style.setProperty("--f", Math.round(100 * Math.sqrt(n / max)) + "%"); // quanto mais licitações, mais forte o verde
       paths[u].classList.toggle("ativo", u === uf);
       paths[u].setAttribute("aria-pressed", u === uf);
       paths[u].setAttribute("aria-label", txt);

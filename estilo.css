@@ -319,12 +319,13 @@ table.tab { width: 100%; border-collapse: collapse; font-size: 14px; font-varian
 .capa :focus-visible { outline-color: var(--preto); }
 .mapa-caixa { margin: 0; position: relative; }
 .mapa { width: 100%; height: auto; max-height: 560px; overflow: visible; }
-.mapa .uf { outline: none; fill: var(--preto); stroke: var(--y); stroke-width: 2.4; cursor: pointer; transition: fill .2s ease; animation: acende .5s ease backwards; animation-delay: calc(var(--i) * 28ms); }
+.mapa .estados { filter: drop-shadow(0 14px 0 #00492f) drop-shadow(0 26px 22px rgba(120, 70, 0, .35)); }
+.mapa .uf { outline: none; fill: color-mix(in oklab, #00754a var(--f, 0%), #4fcf8b); stroke: #fff8dc; stroke-width: 2.6; cursor: pointer; transition: fill .35s ease; animation: acende .5s ease backwards; animation-delay: calc(var(--i) * 28ms); }
 @keyframes acende { from { opacity: 0; } }
-.mapa .uf:hover, .mapa .uf:focus-visible { fill: #3a444d; }
-.mapa .uf.ativo { fill: #fff; }
-.mapa .ponto-lic { fill: var(--y); pointer-events: none; animation: brota .5s cubic-bezier(.2, 1.6, .4, 1) backwards; animation-delay: calc(700ms + var(--i) * 9ms); transform-box: fill-box; transform-origin: center; }
-.mapa .ponto-lic.sel { fill: #c8371e; }
+.mapa .uf:hover, .mapa .uf:focus-visible { fill: #2f7de0; }
+.mapa .uf.ativo { fill: #1558c0; }
+.mapa .ponto-lic { fill: #ffe45c; stroke: #0b3d2a; stroke-width: 1.6; pointer-events: none; animation: brota .5s cubic-bezier(.2, 1.6, .4, 1) backwards; animation-delay: calc(700ms + var(--i) * 9ms); transform-box: fill-box; transform-origin: center; }
+.mapa .ponto-lic.sel { fill: #fff; }
 @keyframes brota { from { transform: scale(0); } }
 .mapa .onda { fill: none; stroke: #fff; stroke-width: 4; pointer-events: none; transform-box: fill-box; transform-origin: center; animation: onda 1.9s ease-out forwards; }
 @keyframes onda { from { transform: scale(.4); opacity: 1; } to { transform: scale(6); opacity: 0; } }
