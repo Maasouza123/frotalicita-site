@@ -499,3 +499,27 @@ footer, .faixa-preta { background: var(--noite); }
 .quadro .botao:not(.fantasma):hover { background: #ffe27a; }
 .topo .botao:not(.fantasma), .hero .botao:not(.fantasma), .capa .botao:not(.fantasma), .cadastro .botao, .cta .botao, .capa-painel .botao { background: var(--preto); color: #fff; }
 .topo .botao:not(.fantasma):hover, .hero .botao:not(.fantasma):hover, .capa .botao:not(.fantasma):hover, .cadastro .botao:hover, .cta .botao:hover { background: #000; }
+
+/* ===== degradês: cada bloco tem luz própria, sem cor chapada ===== */
+.topo { background: linear-gradient(90deg, #ffe27d, var(--y) 45%, #ffc22e); }
+.capa { background: radial-gradient(60% 90% at 78% 38%, #fff3bf 0%, rgba(255, 243, 191, 0) 70%), linear-gradient(155deg, #ffe27d 0%, #ffd23c 48%, #ffae1f 100%); }
+.hero, .capa-painel { background: radial-gradient(60% 100% at 85% 20%, #fff0b0 0%, rgba(255, 240, 176, 0) 70%), linear-gradient(155deg, #ffe27d 0%, #ffd23c 50%, #ffb52a 100%); }
+.quadro { background: radial-gradient(55% 60% at 88% 0%, rgba(255, 200, 60, .20) 0%, rgba(255, 200, 60, 0) 70%), linear-gradient(180deg, var(--noite) 0%, #18222c 55%, #263645 100%); }
+.inicio #boletim { background: radial-gradient(55% 80% at 85% 45%, light-dark(rgba(255, 216, 74, .42), rgba(255, 200, 60, .15)) 0%, rgba(255, 216, 74, 0) 70%), linear-gradient(180deg, light-dark(#e9edf1, #263645) 0%, light-dark(#fbfaf5, #151c23) 100%); }
+.inicio #precos { background: radial-gradient(60% 55% at 50% 45%, light-dark(rgba(255, 216, 74, .30), rgba(255, 200, 60, .14)) 0%, rgba(255, 216, 74, 0) 72%), linear-gradient(180deg, light-dark(#fbfaf5, #151c23) 0%, light-dark(#ffffff, #101418) 100%); }
+.inicio #como { background: linear-gradient(180deg, light-dark(#ffffff, #101418) 0%, light-dark(#e6ecf2, #22303d) 100%); }
+.inicio #paineis { background: radial-gradient(50% 50% at 8% 30%, light-dark(rgba(255, 216, 74, .28), rgba(255, 200, 60, .11)) 0%, rgba(255, 216, 74, 0) 70%), linear-gradient(180deg, light-dark(#e6ecf2, #22303d) 0%, light-dark(#f8f7f2, #141a20) 100%); }
+.inicio #teste { background: radial-gradient(55% 90% at 15% 20%, #fff3bf 0%, rgba(255, 243, 191, 0) 70%), linear-gradient(155deg, #ffe27d 0%, #ffd23c 45%, #ffae1f 100%); }
+.inicio .cadastro { background: none; }
+.inicio #perguntas { background: linear-gradient(180deg, light-dark(#ffffff, #101418) 0%, light-dark(#eceff2, #1c262f) 100%); }
+footer { background: linear-gradient(180deg, #1b2631 0%, var(--noite) 100%); }
+.plano.destaque { background: linear-gradient(165deg, #ffeb9c 0%, #ffd84a 45%, #ffb52a 100%); }
+
+/* telas largas: o conteúdo usa mais espaço, em vez de ficar espremido no meio */
+.faixa { padding-inline: clamp(16px, 4vw, 48px); }
+@media (min-width: 1500px) {
+  .faixa { max-width: min(1560px, 84vw); }
+  .capa h1 { font-size: clamp(84px, 5.8vw, 108px); }
+  .capa .lead { font-size: 23px; }
+  .mapa { max-height: 660px; }
+}
