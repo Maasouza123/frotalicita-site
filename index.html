@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..900&display=swap">
-<link rel="stylesheet" href="estilo.css?v=12">
+<link rel="stylesheet" href="estilo.css?v=13">
 </head>
 <body class="inicio">
 
@@ -28,39 +28,53 @@
 </header>
 
 <main>
-<section class="frase">
+<section class="capa">
   <div class="faixa">
-    <h1>Licitações de frota do seu estado no seu <span class="nw">e-mail</span>, já resumidas, todo dia útil antes das 7h.</h1>
-    <form class="monta" id="monta" aria-label="Ver licitações abertas para o que você vende">
-      <span class="campo"><select id="s-ramo" aria-label="O que você vende">
-        <option value="Pneus">Vendo pneus</option>
-        <option value="Peças">Vendo peças</option>
-        <option value="Lubrificantes">Vendo óleo e graxa</option>
-        <option value="Baterias">Vendo baterias</option>
-        <option value="Manutenção">Faço manutenção</option>
-      </select></span>
-      <span class="meio">e quero vender para o governo</span>
-      <span class="campo"><select id="s-uf" aria-label="Em qual estado"><option value="">em todo o Brasil</option></select></span>
-    </form>
-    <div class="resposta">
-      <p id="resposta" role="status">Carregando as licitações abertas…</p>
-      <a class="botao" href="#teste" data-leva-uf>Receber no meu e-mail</a>
-      <span class="miudo">14 dias grátis, sem cartão. Depois, <a href="#precos">planos de R$ 39,90 a R$ 149,90 por mês</a>.</span>
+    <div class="capa-texto">
+      <h1>Tem prefeitura comprando o que você vende.</h1>
+      <p class="lead">Peças, freios, pneus, baterias, óleo, oficina: tudo o que uma frota precisa. Todo dia útil, antes das 7h, as licitações do seu estado chegam no seu <span class="nw">e-mail</span>, já resumidas.</p>
+      <div class="capa-acoes">
+        <a class="botao" href="#teste">Testar 14 dias grátis</a>
+        <a class="botao fantasma" href="#abertas">Ver o que está aberto</a>
+      </div>
+      <p class="miudo">Sem cartão. Depois, <a href="#precos">planos de R$ 39,90 a R$ 149,90 por mês</a>.</p>
     </div>
+    <figure class="mapa-caixa">
+      <div class="mapa-area"><svg class="mapa" id="mapa" role="group" aria-label="Mapa do Brasil: escolha um estado"></svg>
+      <div class="aviso" id="aviso" aria-hidden="true" hidden><b></b><span></span></div></div>
+      <figcaption><b id="total"></b> <span id="mapa-leg"></span> <button type="button" id="pausa" hidden>Pausar movimento</button></figcaption>
+    </figure>
+  </div>
+  <div class="pista" aria-hidden="true">
+    <svg class="caminhao" viewBox="0 0 150 62"><rect x="2" y="6" width="94" height="42" rx="3" fill="#101418"/><text x="49" y="32" text-anchor="middle" font-size="15" font-weight="900" fill="#ffd84a">frotalicita.</text><path d="M100 16h24a6 6 0 0 1 5 3l11 15a6 6 0 0 1 1 3v11h-41z" fill="#f2f4f6"/><path d="M108 22h15l9 13h-24z" fill="#101418"/><rect x="2" y="46" width="140" height="5" fill="#59646e"/><rect x="138" y="39" width="4" height="6" fill="#ffd84a"/><g class="roda"><circle cx="24" cy="51" r="10" fill="#07090b" stroke="#b0bac3" stroke-width="3"/><path d="M24 45v12M18 51h12" stroke="#b0bac3" stroke-width="2"/></g><g class="roda"><circle cx="48" cy="51" r="10" fill="#07090b" stroke="#b0bac3" stroke-width="3"/><path d="M48 45v12M42 51h12" stroke="#b0bac3" stroke-width="2"/></g><g class="roda"><circle cx="120" cy="51" r="10" fill="#07090b" stroke="#b0bac3" stroke-width="3"/><path d="M120 45v12M114 51h12" stroke="#b0bac3" stroke-width="2"/></g></svg>
   </div>
 </section>
 
-<section class="quadro" aria-label="Licitações abertas">
+<section class="quadro" id="abertas">
   <div class="faixa">
-    <div>
-      <ol class="lista-lic" id="lista"></ol>
-      <p class="mais-lic" id="mais"></p>
-      <noscript><p>Veja as <a href="estados/">licitações abertas por estado</a>.</p></noscript>
+    <h2>O que você vende?</h2>
+    <div class="escolhe">
+      <div class="chips" id="ramos" role="group" aria-label="O que você vende">
+        <button type="button" data-t="" aria-pressed="true">Tudo para frota</button>
+        <button type="button" data-t="pecas" aria-pressed="false">Peças em geral</button>
+        <button type="button" data-t="freios" aria-pressed="false">Freios e suspensão</button>
+        <button type="button" data-t="motor" aria-pressed="false">Motor, câmbio e embreagem</button>
+        <button type="button" data-t="filtros" aria-pressed="false">Filtros</button>
+        <button type="button" data-t="pneus" aria-pressed="false">Pneus e câmaras</button>
+        <button type="button" data-t="baterias" aria-pressed="false">Baterias</button>
+        <button type="button" data-t="oleo" aria-pressed="false">Óleo e graxa</button>
+        <button type="button" data-t="eletrica" aria-pressed="false">Elétrica</button>
+        <button type="button" data-t="oficina" aria-pressed="false">Oficina e manutenção</button>
+        <button type="button" data-t="funilaria" aria-pressed="false">Funilaria e pintura</button>
+        <button type="button" data-t="pesadas" aria-pressed="false">Máquinas pesadas</button>
+      </div>
+      <label class="estado">Estado <select id="s-uf"><option value="">Brasil todo</option></select></label>
     </div>
-    <figure class="mapa-caixa">
-      <svg class="mapa" id="mapa" role="group" aria-label="Mapa do Brasil: escolha um estado"></svg>
-      <figcaption id="mapa-leg"></figcaption>
-    </figure>
+    <p class="nao-achou">Não achou o seu produto? Se é para carro, caminhão, ônibus, moto, trator ou máquina, é do nosso ramo. O boletim traz todas as licitações de frota do seu estado, não só as destes filtros.</p>
+    <p id="resposta" role="status">Carregando as licitações abertas…</p>
+    <ol class="lista-lic" id="lista"></ol>
+    <noscript><p>Veja as <a href="estados/">licitações abertas por estado</a>.</p></noscript>
+    <div class="quadro-fim"><p class="mais-lic" id="mais"></p><a class="botao" href="#teste" data-leva-uf>Receber no meu e-mail</a></div>
   </div>
 </section>
 
@@ -71,8 +85,9 @@
       <p>Valor, prazo, quem pode concorrer e o que pode dar errado. Em um minuto você sabe se vale a pena abrir o edital.</p>
       <p>Quem resume é uma inteligência artificial. O link do edital original vai junto, porque é ele que vale.</p>
       <div class="plano-troca" role="group" aria-label="Ver o boletim do plano">
-        <button type="button" data-plano="essencial" aria-pressed="false">Básico</button>
+        <button type="button" data-plano="basico" aria-pressed="false">Básico</button>
         <button type="button" data-plano="pro" aria-pressed="true">Pro</button>
+        <button type="button" data-plano="completo" aria-pressed="false">Completo</button>
       </div>
       <p class="suave" id="plano-nota">No Pro, cada licitação também traz a lista de documentos exigidos.</p>
     </div>
@@ -85,6 +100,7 @@
           <div><dt>Quem pode participar</dt><dd>Parte dos lotes é de ampla concorrência; 75 lotes são exclusivos para ME, EPP e MEI. Não pode consórcio.</dd></div>
           <div class="so-pro"><div><dt>Documentos exigidos</dt><dd>Atestado de capacidade técnica, autorização do fabricante (se não for fabricante), certificado do Inmetro, garantia de 5 anos e certidões fiscal, trabalhista e do FGTS.</dd></div></div>
           <div class="alerta"><dt>Atenção</dt><dd>O primeiro colocado pode ter de apresentar amostra em até 5 dias úteis. Multa de 20% se não entregar, e os pneus não podem ter mais de 12 meses de fabricação.</dd></div>
+          <div class="so-completo"><div><div class="extra"><dt>Toda semana, em outro e-mail: atas vencendo</dt><dd>Cafelândia/PR, pneus novos, câmaras e protetores. A ata termina em 14/01/2027 e o órgão pode comprar de novo. Valor da compra: R$ 1.102.192,17.</dd></div></div></div>
         </dl>
       </div>
       <div class="acoes-email"><a>Adicionar o prazo à agenda</a><span class="so-pro"> · <a>Acompanhar esta licitação</a></span></div>
@@ -107,6 +123,7 @@
         <a class="assinar outro" data-plano="basico" href="https://www.asaas.com/000/c/c7jsnh251envoa6e" rel="noopener">Com boleto ou cartão →</a>
       </div>
       <div class="plano destaque">
+        <p class="selo-pro">Recomendado</p>
         <h3>Pro</h3>
         <p class="preco">R$ 89,90<span> por mês</span></p>
         <ul><li>Até 3 estados</li><li>Tudo do Básico</li><li>Lista dos documentos exigidos para participar</li><li>Acompanhamento das licitações que você marcar: retificação, nova data e resultado</li><li>Preços vencedores, todo mês</li><li>Concorrentes da região, todo mês</li></ul>
@@ -162,6 +179,7 @@
           <div class="troca" role="group" aria-label="Produto" id="pp-prod"></div>
           <label class="medida"><span>Medida</span><select id="pp-medida"></select></label>
         </div>
+        <p class="rodape-previa">O comparativo de preço existe para estes três porque eles têm medida padronizada. As licitações do boletim cobrem peças, freios, oficina e todo o resto da frota.</p>
         <div class="kpis">
           <div><small>Preço mediano que venceu</small><b id="pp-venc">–</b></div>
           <div><small>Estimado pelos órgãos</small><b id="pp-est">–</b></div>
@@ -273,6 +291,7 @@
     <h2>Dúvidas</h2>
     <div>
     <details><summary>De onde vêm as licitações?</summary><p>Do Portal Nacional de Contratações Públicas (PNCP), onde os órgãos públicos de todo o país publicam suas compras, como manda a Lei 14.133/2021.</p></details>
+    <details><summary>Vendo um produto que não está nos filtros. Serve para mim?</summary><p>Se é usado em carro, caminhão, ônibus, moto, trator ou máquina, sim. O boletim traz todas as licitações de peças, componentes e serviços para frota que encontramos no seu estado. Muitos órgãos compram freio, embreagem ou amortecedor dentro de uma licitação geral de peças, e o link do edital mostra a lista completa de itens.</p></details>
     <details><summary>Quem escreve os resumos?</summary><p>Uma inteligência artificial lê o edital completo e resume os pontos principais. Ela pode errar, por isso todo resumo traz o link do edital original, que é o documento que vale.</p></details>
     <details><summary>Vocês participam da licitação por mim?</summary><p>Não. O FrotaLicita avisa e resume. A proposta, os documentos e a participação são da sua empresa.</p></details>
     <details><summary>As licitações desta página são de verdade?</summary><p>Sim. São compras de frota publicadas no PNCP nos últimos dias úteis que ainda aceitam propostas. A lista é atualizada nos dias úteis e, quando o prazo passa, a licitação sai sozinha.</p></details>
@@ -293,7 +312,7 @@
 
 <script src="inicio-dados.js?v=2"></script>
 <script src="inicio.js?v=2"></script>
-<script src="mapa.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="mapa.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

@@ -36,7 +36,7 @@ def cabeca(titulo, desc, prefixo=""):
 <title>{html.escape(titulo)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..900&display=swap">
-<link rel="stylesheet" href="{prefixo}estilo.css?v=12">
+<link rel="stylesheet" href="{prefixo}estilo.css?v=13">
 </head>
 <body>
 <header class="topo"><div class="faixa">

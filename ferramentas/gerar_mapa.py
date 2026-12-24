@@ -23,6 +23,20 @@ RAMOS = [("Pneus", r"pneu|camaras?\s+de\s+ar|recapag|borracharia"),
          ("Peças", r"peca|acessorio|filtro")]
 
 
+# filtros da página inicial: uma licitação pode entrar em vários
+TAGS = [("pecas", r"\bpecas?\b|autopeca|acessorio"),
+        ("freios", r"\bfreio|pastilha|amortecedor|suspensao"),
+        ("motor", r"retifica|embreage|\bcambio|(?<!oleo de )(?<!oleo para )(?<!oleos de )(?<!oleos para )\bmotor(es)?\b"),
+        ("filtros", r"\bfiltros?\b"),
+        ("pneus", r"pneu|camaras?\s+de\s+ar|recapag|borracharia"),
+        ("baterias", r"\bbaterias?\b"),
+        ("oleo", r"lubrific|\boleos?\b|graxa"),
+        ("eletrica", r"eletric|alternador"),
+        ("oficina", r"manutencao|mecanic|oficina|conserto|revisao|reparo"),
+        ("funilaria", r"funilaria|lanternagem|lataria|pintura"),
+        ("pesadas", r"maquinas?\s+(pesad|agricol|rodoviari)|maquinario|trator|motoniveladora|patrol|escavadeira|carregadeira")]
+
+
 def norm(s):
     return unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
 
@@ -111,6 +125,8 @@ def gerar(abertas):
     estados = json.loads((DADOS / "estados_svg.json").read_text())
     empresas = json.loads((DADOS / "empresas_uf.json").read_text())
     agora = (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(hours=3)).isoformat()  # horário de Brasília
+    onde = {(COD_UF.get(r["codigo_uf"]), norm(r["nome"])): (float(r["longitude"]), float(r["latitude"]))
+            for r in csv.DictReader(open(DADOS / "municipios.csv", encoding="utf-8-sig"))}
     lista, por_uf = [], {}
     for a in abertas.values():
         uf, cid = a.get("uf"), a.get("municipio_nome") or ""
@@ -119,7 +135,10 @@ def gerar(abertas):
         por_uf[uf] = por_uf.get(uf, 0) + 1
         t = norm(a.get("description"))
         ramo = next((n for n, rx in RAMOS if re.search(rx, t)), "Frota")
-        lista.append({"uf": uf, "cid": nome_cidade(cid), "ramo": ramo, "obj": objeto_limpo(a.get("description")),
+        c = onde.get((uf, norm(cid)))
+        x, y = xy(*c) if c else (None, None)
+        lista.append({"uf": uf, "cid": nome_cidade(cid), "ramo": ramo, "t": [k for k, rx in TAGS if re.search(rx, t)],
+                      "x": x and round(x), "y": y and round(y), "obj": objeto_limpo(a.get("description")),
                       "valor": round(a.get("valor_global") or 0), "fim": a["data_fim_vigencia"][:16]})
     lista.sort(key=lambda p: p["fim"])
     if not lista:
